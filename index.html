@@ -11,7 +11,6 @@
     body { background: #0d0f12; color: #e8edf5; }
     .app-container { display: flex; min-height: 100vh; position: relative; }
     
-    /* SIDEBAR - tetap seperti sebelumnya */
     .sidebar { width: 280px; background: #0a0c10; border-right: 1px solid #1e2a2e; padding: 24px 16px; position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 30; transition: transform 0.3s ease; }
     .logo { margin-bottom: 32px; padding: 0 12px; display: flex; align-items: center; gap: 12px; }
     .logo-img { width: 48px; height: 48px; image-rendering: pixelated; border-radius: 8px; }
@@ -25,72 +24,127 @@
     .nav-icon { width: 28px; font-size: 1.1rem; }
     .credit { font-size: 0.7rem; text-align: right; margin-top: 8px; color: #4a6b5c; }
     
-    /* MAIN CONTENT */
     .main-content { flex: 1; margin-left: 280px; padding: 28px 36px; width: 100%; transition: margin-left 0.3s ease; }
     .page-header { margin-bottom: 28px; }
     .page-header h2 { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #fff, #a0c0b0); -webkit-background-clip: text; background-clip: text; color: transparent; display: flex; align-items: center; flex-wrap: wrap; }
     .page-header h2 i { background: none; color: #6ee7b7; margin-right: 10px; }
     .page-header p { color: #7a8c9a; margin-top: 8px; }
     
-    /* CARDS & ELEMENTS (tidak berubah) */
     .card { background: #12161c; border: 1px solid #232a30; border-radius: 24px; padding: 24px; margin-bottom: 24px; }
     .card h3 { font-size: 1.2rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: #6ee7b7; }
     .card h3 i { width: 28px; font-size: 1.2rem; }
+    
     .input-group { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; align-items: center; }
     .input-group label { font-size: 0.75rem; color: #7a8c9a; font-weight: 500; min-width: 180px; }
     .input-group label i { margin-right: 8px; width: 20px; }
     input, select { background: #1a1f2a; border: 1px solid #2e3a42; padding: 10px 14px; border-radius: 12px; color: #e8edf5; font-size: 0.85rem; outline: none; flex: 1; min-width: 140px; }
     input:focus, select:focus { border-color: #3a9e6d; }
+    
     button { background: #2a6e4f; border: none; padding: 12px 24px; border-radius: 40px; color: white; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 0.85rem; }
     button i { margin-right: 8px; }
     button:hover { background: #3a9e6d; transform: scale(0.98); }
+    
     .result-area { background: #0d1117; border-radius: 16px; padding: 18px 22px; margin-top: 20px; font-size: 0.9rem; color: #b4e0c8; border-left: 3px solid #3a9e6d; }
+    .result-area i { margin-right: 6px; }
+    
     .items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 20px 0; }
     .item-row { background: #0d1117; border-radius: 16px; padding: 14px 16px; }
+    .item-name { font-weight: 600; color: #6ee7b7; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .item-name i { width: 24px; }
+    
     .badge { background: #2a6e4f; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; color: white; }
+    .badge-random { background: #8b5cf6; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; color: white; }
+    
     .price-mode-toggle { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
     .price-mode-btn { background: #1a1f2a; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; cursor: pointer; transition: 0.2s; }
     .price-mode-btn.active-price-mode { background: #2a6e4f; color: white; }
+    .price-input-group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    .price-input-group input { width: 100px; min-width: 80px; }
+    
+    hr { border-color: #232a30; margin: 20px 0; }
+    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #232a30; text-align: center; font-size: 0.75rem; color: #5a6e7a; }
+    .info-note { font-size: 0.7rem; color: #5a8f7a; margin-top: 8px; }
     .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .highlight { color: #6ee7b7; font-weight: bold; }
+    
+    .page { display: none; }
+    .page.active { display: block; }
+    
+    /* HAMBURGER MENU - Posisi fixed di kanan atas */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  background: #12161c;
+  border: 1px solid #2e3a42;
+  color: #6ee7b7;
+  font-size: 1.4rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.menu-toggle:hover {
+  background: #1a1f2a;
+  border-color: #3a9e6d;
+}
+
+.menu-toggle.active {
+  background: #2a6e4f;
+  border-color: #2a6e4f;
+}
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    .result-card { background: #1a1f2a; border-radius: 12px; padding: 16px; text-align: center; }
+    .result-card .value { font-size: 1.1rem; font-weight: 700; color: #6ee7b7; margin-top: 4px; }
+    .result-card .label { font-size: 0.7rem; color: #7a8c9a; }
+    
+    .result-items-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
+    .result-item-mini { background: #1a1f2a; border-radius: 10px; padding: 8px; text-align: center; font-size: 0.7rem; }
+    .result-item-mini .count { font-size: 1rem; font-weight: 700; color: #6ee7b7; }
+    
+    .level-progress-bar { background: #1a1f2a; border-radius: 12px; height: 14px; margin: 12px 0; overflow: hidden; }
+    .level-progress-fill { background: linear-gradient(90deg, #2a6e4f, #6ee7b7); height: 100%; border-radius: 12px; transition: width 0.5s ease; }
+    
+    .role-table-wrapper { max-height: 400px; overflow-y: auto; margin-top: 16px; border-radius: 12px; border: 1px solid #232a30; }
+    .role-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    .role-table th { background: #1a1f2a; padding: 10px; text-align: center; color: #6ee7b7; position: sticky; top: 0; font-size: 0.7rem; }
+    .role-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #1a1f2a; }
+    .role-table tr:hover td { background: #1a1f2a; }
+    .role-table .current-row td { background: #1a3a2a; color: #6ee7b7; font-weight: 600; }
+    .role-table .target-row td { background: #2a1a3a; color: #c4b5fd; font-weight: 600; }
+    
+    .exp-table-wrapper { max-height: 400px; overflow-y: auto; margin-top: 16px; border-radius: 12px; border: 1px solid #232a30; }
+    .exp-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    .exp-table th { background: #1a1f2a; padding: 10px; text-align: center; color: #6ee7b7; position: sticky; top: 0; font-size: 0.7rem; }
+    .exp-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #1a1f2a; }
+    .exp-table tr:hover td { background: #1a1f2a; }
+    .exp-table .current-row td { background: #1a3a2a; color: #6ee7b7; font-weight: 600; }
+    .exp-table .target-row td { background: #2a1a3a; color: #c4b5fd; font-weight: 600; }
+    
     .dashboard-video-container { position: relative; width: 100%; border-radius: 24px; overflow: hidden; margin-bottom: 24px; border: 1px solid #232a30; background: #000; }
     .dashboard-video-container video { width: 100%; display: block; border-radius: 24px; }
     .dashboard-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.9)); padding: 40px 24px 24px; border-radius: 0 0 24px 24px; }
+    .dashboard-overlay h2 { font-size: 1.4rem; color: #6ee7b7; margin-bottom: 4px; }
+    .dashboard-overlay p { font-size: 0.8rem; color: #b4c2ce; }
     .dashboard-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
     .dashboard-stat-card { background: #12161c; border: 1px solid #232a30; border-radius: 16px; padding: 20px; text-align: center; transition: 0.2s; cursor: pointer; }
+    .dashboard-stat-card:hover { border-color: #3a9e6d; transform: translateY(-2px); }
+    .dashboard-stat-card i { font-size: 1.5rem; color: #6ee7b7; margin-bottom: 8px; }
+    .dashboard-stat-card .stat-value { font-size: 1.3rem; font-weight: 700; color: white; }
+    .dashboard-stat-card .stat-label { font-size: 0.7rem; color: #7a8c9a; }
     .dashboard-featured { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .dashboard-feature-card { background: #12161c; border: 1px solid #232a30; border-radius: 16px; padding: 20px; cursor: pointer; transition: 0.2s; }
-    .level-progress-bar { background: #1a1f2a; border-radius: 12px; height: 14px; margin: 12px 0; overflow: hidden; }
-    .level-progress-fill { background: linear-gradient(90deg, #2a6e4f, #6ee7b7); height: 100%; border-radius: 12px; transition: width 0.5s ease; }
-    .role-table-wrapper, .exp-table-wrapper { max-height: 400px; overflow-y: auto; margin-top: 16px; border-radius: 12px; border: 1px solid #232a30; }
-    .role-table, .exp-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
-    .role-table th, .exp-table th { background: #1a1f2a; padding: 10px; text-align: center; color: #6ee7b7; position: sticky; top: 0; }
-    .role-table td, .exp-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #1a1f2a; }
-    .current-row td { background: #1a3a2a; color: #6ee7b7; font-weight: 600; }
-    .target-row td { background: #2a1a3a; color: #c4b5fd; font-weight: 600; }
-    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
-    .result-card { background: #1a1f2a; border-radius: 12px; padding: 16px; text-align: center; }
-    .result-items-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
-    .result-item-mini { background: #1a1f2a; border-radius: 10px; padding: 8px; text-align: center; font-size: 0.7rem; }
-    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #232a30; text-align: center; font-size: 0.75rem; color: #5a6e7a; }
-    .info-note { font-size: 0.7rem; color: #5a8f7a; margin-top: 8px; }
-    
-    /* ===== HAMBURGER BUTTON REPOSITION (tidak menghalangi konten) ===== */
-    /* Tombol ditempatkan di pojok kanan atas dengan padding agar aman dan tidak menghalangi judul/tombol interaksi utama */
-    .menu-toggle {
-      display: none;
-      font-size: 1.6rem;
-      cursor: pointer;
-      position: fixed;
-      top: 16px;
-      right: 16px;          /* Pindah ke kanan, bukan kiri, sehingga tidak bertabrakan dengan konten sidebar */
-      z-index: 45;
-      width: 48px;
-      height: 48px;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .dashboard-feature-card:hover { border-color: #3a9e6d; transform: translateY(-2px); }
+    .dashboard-feature-card h4 { color: #6ee7b7; margin-bottom: 6px; }
+    .dashboard-feature-card p { font-size: 0.75rem; color: #7a8c9a; }
+
     .menu-toggle:hover {
       transform: scale(0.96);
     }
@@ -106,12 +160,11 @@
       .dashboard-stats { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 768px) {
-      /* Saat mobile, tampilkan tombol hamburger di pojok kanan atas */
-      .menu-toggle {
-        display: flex;
-        top: 12px;
-        right: 12px;
-      }
+  .menu-toggle {
+    display: flex;
+    top: 12px;
+    right: 12px;
+  }
       /* Sidebar tetap dari kiri, namun tombol tidak tertutup karena berada di kanan */
       .sidebar {
         transform: translateX(-100%);
@@ -172,36 +225,18 @@
       }
     }
     @media (max-width: 480px) {
-      .main-content {
-        padding-top: 68px;
-      }
-      .card {
-        padding: 16px;
-      }
-      .dashboard-stats {
-        grid-template-columns: 1fr;
-      }
-      .page-header h2 {
-        font-size: 1.25rem;
-        padding-right: 40px;
-      }
-      .menu-toggle {
-        width: 42px;
-        height: 42px;
-        font-size: 1.4rem;
-        top: 10px;
-        right: 10px;
-      }
+      .card { padding: 16px; }
+      .price-mode-toggle { flex-direction: column; }
+      .dashboard-stats { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 <div class="app-container">
-  <!-- Tombol hamburger sekarang di kanan atas agar tidak menutupi konten/kontrol utama -->
-<div class="menu-toggle" id="menuToggle" aria-label="Menu">
+  <div class="menu-toggle" id="menuToggle" aria-label="Menu">
   <i class="fas fa-bars"></i>
 </div>
-  
+
   <div class="sidebar" id="sidebar">
     <div class="logo">
       <img src="salesman.png" alt="Salesman" class="logo-img" onerror="this.style.display='none'">
@@ -236,7 +271,7 @@
       <div class="nav-item" data-page="level"><i class="fas fa-chart-line nav-icon"></i> Level</div>
       <div class="nav-item" data-page="role"><i class="fas fa-crown nav-icon"></i> Role Quest</div>
     </div>
-    <div class="credit">Made by: AAPS</div>
+    <div class="credit">Made by: Tangkad</div>
   </div>
 
   <div class="main-content" id="mainContent">
@@ -265,95 +300,394 @@
       </div>
     </div>
 
-    <!-- Semua halaman lainnya (role, level, vending, surgery dll) struktur dipertahankan -->
+    <!-- ROLE QUEST CALCULATOR -->
     <div id="page-role" class="page">
       <div class="page-header"><h2><i class="fas fa-crown"></i> Role Quest Calculator</h2><p>Hitung quest dan bonus points untuk semua role</p></div>
-      <div class="card"><h3><i class="fas fa-calculator"></i> Kalkulator Role Quest</h3><div class="two-columns" style="margin-bottom:16px;"><div><div class="input-group"><label><i class="fas fa-user-tag"></i> Pilih Role:</label><select id="roleType"><option value="farmer">🌾 Farmer</option><option value="builder">🏗️ Builder</option><option value="surgeon">💉 Surgeon</option><option value="fishing">🎣 Fishing</option><option value="chef">🍳 Chef</option><option value="starcaptain">🚀 Star Captain</option></select></div><div class="input-group"><label><i class="fas fa-level-up-alt"></i> Level Role Saat Ini:</label><input type="number" id="currentRoleLevel" value="1" min="1" max="9" step="1"></div><div class="input-group"><label><i class="fas fa-star"></i> Current Points:</label><input type="number" id="currentRolePoints" value="0" min="0" step="1" placeholder="Opsional"></div></div><div><div class="input-group"><label><i class="fas fa-flag-checkered"></i> Target Role Level:</label><input type="number" id="targetRoleLevel" value="10" min="2" max="10" step="1"></div><div class="input-group"><label><i class="fas fa-tshirt"></i> Bonus Set:</label><select id="bonusSet"><option value="none">None</option><option value="jack">Jack's Set (3% bonus points)</option></select></div><div class="input-group"><label><i class="fas fa-cape"></i> Cape:</label><select id="capeType"><option value="none">None</option><option value="supplier">Supplier Cape (5%)</option><option value="crafter">Crafter Cape (5%)</option></select></div></div></div><button id="calcRoleBtn"><i class="fas fa-chart-line"></i> Hitung Quest</button><div id="roleResult" class="result-area"><i class="fas fa-info-circle"></i> Pilih role, level, dan klik Hitung Quest</div></div>
+      <div class="card">
+        <h3><i class="fas fa-calculator"></i> Kalkulator Role Quest</h3>
+        <div class="two-columns" style="margin-bottom:16px;">
+          <div>
+            <div class="input-group"><label><i class="fas fa-user-tag"></i> Pilih Role:</label><select id="roleType"><option value="farmer">🌾 Farmer</option><option value="builder">🏗️ Builder</option><option value="surgeon">💉 Surgeon</option><option value="fishing">🎣 Fishing</option><option value="chef">🍳 Chef</option><option value="starcaptain">🚀 Star Captain</option></select></div>
+            <div class="input-group"><label><i class="fas fa-level-up-alt"></i> Level Role Saat Ini:</label><input type="number" id="currentRoleLevel" value="1" min="1" max="9" step="1"></div>
+            <div class="input-group"><label><i class="fas fa-star"></i> Current Points:</label><input type="number" id="currentRolePoints" value="0" min="0" step="1" placeholder="Opsional"></div>
+          </div>
+          <div>
+            <div class="input-group"><label><i class="fas fa-flag-checkered"></i> Target Role Level:</label><input type="number" id="targetRoleLevel" value="10" min="2" max="10" step="1"></div>
+            <div class="input-group"><label><i class="fas fa-tshirt"></i> Bonus Set:</label><select id="bonusSet"><option value="none">None</option><option value="jack">Jack's Set (3% bonus points)</option></select></div>
+            <div class="input-group"><label><i class="fas fa-cape"></i> Cape:</label><select id="capeType"><option value="none">None</option><option value="supplier">Supplier Cape (5%)</option><option value="crafter">Crafter Cape (5%)</option></select></div>
+          </div>
+        </div>
+        <button id="calcRoleBtn"><i class="fas fa-chart-line"></i> Hitung Quest</button>
+        <div id="roleResult" class="result-area" style="margin-top:20px;"><i class="fas fa-info-circle"></i> Pilih role, level, dan klik Hitung Quest</div>
+      </div>
       <div class="card"><h3><i class="fas fa-table"></i> Tabel Role Quest</h3><div class="role-table-wrapper"><table class="role-table" id="roleTable"><thead><tr><th>Level</th><th>Points/Quest</th><th>Required Points</th><th>Base Quests</th><th>Reward</th></tr></thead><tbody id="roleTableBody"></tbody></table></div></div>
     </div>
 
+    <!-- LEVEL CALCULATOR -->
     <div id="page-level" class="page">
       <div class="page-header"><h2><i class="fas fa-chart-line"></i> Level Calculator</h2><p>Hitung EXP: 50 × level²</p></div>
       <div class="card"><h3><i class="fas fa-calculator"></i> Kalkulator EXP</h3><div class="two-columns"><div><div class="input-group"><label><i class="fas fa-level-up-alt"></i> Level:</label><input type="number" id="currentLevel" value="1" min="1" max="124"></div><div class="input-group"><label><i class="fas fa-bolt"></i> Current EXP:</label><input type="number" id="currentExp" value="0" min="0"></div></div><div><div class="input-group"><label><i class="fas fa-flag-checkered"></i> Target:</label><input type="number" id="targetLevel" value="125" min="2" max="125"></div></div></div><button id="calcLevelBtn">Hitung</button><div id="levelResult" class="result-area"></div></div>
       <div class="card"><h3><i class="fas fa-table"></i> Tabel EXP</h3><div class="exp-table-wrapper"><table class="exp-table" id="expTable"><thead><tr><th>Level</th><th>EXP Needed</th><th>Total EXP</th></tr></thead><tbody id="expTableBody"></tbody></table></div></div>
     </div>
-  
+
+    <!-- VENDING CALCULATOR -->
     <div id="page-vending" class="page">
       <div class="page-header"><h2><i class="fas fa-store"></i> Vending Calculator</h2><p>Hitung profit jual beli item</p></div>
       <div class="card"><h3>Hitung Profit</h3><div class="input-group"><label>Jumlah:</label><input type="number" id="vendingQty" value="100"></div><div class="two-columns"><div class="card"><h4>Beli</h4><div class="price-mode-toggle" id="buyModeToggle"><span class="price-mode-btn active-price-mode" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn" data-mode="perItem">💰 WL/item</span></div><div id="buyPerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="buyItemPerWl" value="20"></div></div><div id="buyPerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="buyWlPerItem" value="0.05" step="0.01"></div></div></div><div class="card"><h4>Jual</h4><div class="price-mode-toggle" id="sellModeToggle"><span class="price-mode-btn active-price-mode" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn" data-mode="perItem">💰 WL/item</span></div><div id="sellPerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="sellItemPerWl" value="15"></div></div><div id="sellPerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="sellWlPerItem" value="0.0667" step="0.01"></div></div></div></div><button id="calcVendingBtn">Hitung</button><div id="vendingResult" class="result-area"></div></div>
     </div>
-  
+
+    <!-- MASTER SURGEON'S TOOL BAG -->
     <div id="page-surgery" class="page">
       <div class="page-header"><h2><i class="fas fa-syringe"></i> Master Surgeon's Tool Bag</h2></div>
       <div class="card"><h3>Pengaturan Pack</h3><div class="input-group"><label>Pack:</label><input type="number" id="packQty" value="1"></div><div class="input-group"><label>Harga/Pack:</label><input type="number" id="packPrice" value="50"></div></div>
       <div class="card"><h3>Isi Pack</h3><div class="items-grid" id="itemsGrid"></div></div>
       <button id="calcSurgeryBtn">Hitung</button><div id="surgeryResult" class="result-area"></div>
     </div>
-  
+
+    <!-- AUTOCLAVE -->
     <div id="page-autoclave" class="page">
       <div class="page-header"><h2><i class="fas fa-microscope"></i> Autoclave</h2></div>
       <div class="card"><div class="two-columns"><div><div class="input-group"><label>Amount:</label><input type="number" id="autoclaveAmount" value="20000"></div><div class="input-group"><label>Tool:</label><select id="autoclaveToolSelect"><option value="">-- Select --</option></select></div></div><div><div class="input-group"><label>Rate:</label><input type="number" id="toolRate" value="3"></div><div class="input-group"><label>Stitches (WL/200):</label><input type="number" id="stitchesPrice200" value="660"></div></div></div><button id="calcAutoclaveBtn">Calculate</button><div id="autoclaveResult" class="result-area"></div></div>
     </div>
-  
+
+    <!-- GALACTIC GOODIES -->
     <div id="page-startopia" class="page">
       <div class="page-header"><h2><i class="fas fa-rocket"></i> Galactic Goodies</h2></div>
       <div class="card"><div class="input-group"><label>Pack:</label><input type="number" id="startopiaPackQty" value="1"></div><div class="input-group"><label>Harga:</label><input type="number" id="startopiaPackPrice" value="200"></div></div>
       <div class="card"><div class="items-grid" id="startopiaItemsGrid"></div></div>
       <button id="calcStartopiaBtn">Hitung</button><div id="startopiaResult" class="result-area"></div>
     </div>
-  
+
+    <!-- FISHIN' PACK -->
     <div id="page-fishing" class="page">
       <div class="page-header"><h2><i class="fas fa-fish"></i> Fishin' Pack</h2></div>
       <div class="card"><div class="input-group"><label>Pack:</label><input type="number" id="fishingPackQty" value="1"></div><div class="input-group"><label>Harga:</label><input type="number" id="fishingPackPrice" value="150"></div></div>
       <div class="card"><div class="items-grid" id="fishingItemsGrid"></div></div>
       <button id="calcFishingBtn">Hitung</button><div id="fishingResult" class="result-area"></div>
     </div>
-  
+
+    <!-- CRIME WAVE -->
     <div id="page-crime" class="page">
       <div class="page-header"><h2><i class="fas fa-id-card"></i> Crime Wave</h2></div>
       <div class="card"><div class="input-group"><label>Pack:</label><input type="number" id="crimePackQty" value="1"></div><div class="input-group"><label>Harga:</label><input type="number" id="crimePackPrice" value="100"></div></div>
       <div class="card"><h3>5 Random Cards</h3><div class="input-group"><label>Harga/Kartu:</label><div class="price-mode-toggle" id="crimeModeToggle"><span class="price-mode-btn active-price-mode" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn" data-mode="perItem">💰 WL/item</span></div></div><div id="crimePerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="crimeItemPerWl" value="10"></div></div><div id="crimePerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="crimeWlPerItem" value="0.1" step="0.01"></div></div></div>
       <button id="calcCrimeBtn">Hitung</button><div id="crimeResult" class="result-area"></div>
     </div>
-  
-    <div id="page-surgerysim" class="page"><div class="page-header"><h2><i class="fas fa-syringe"></i> Surgery Simulator</h2><p>Coming Soon - Simulate surgeries and calculate tool usage</p></div><div class="card"><h3><i class="fas fa-flask"></i> Surgery Simulator</h3><p>This feature will allow you to simulate multiple surgeries at once and calculate the cost of tools needed.</p><p class="info-note">🚧 Under Development</p></div></div>
-    <div id="page-startopiasim" class="page"><div class="page-header"><h2><i class="fas fa-rocket"></i> Startopia Simulator</h2><p>Coming Soon - Simulate Startopia missions</p></div><div class="card"><h3><i class="fas fa-space-shuttle"></i> Startopia Simulator</h3><p>Simulate multiple Startopia missions and calculate potential rewards vs costs.</p><p class="info-note">🚧 Under Development</p></div></div>
-    <div id="page-crimesim" class="page"><div class="page-header"><h2><i class="fas fa-id-card"></i> Crime Simulator</h2><p>Coming Soon - Simulate crime actions</p></div><div class="card"><h3><i class="fas fa-mask"></i> Crime Simulator</h3><p>Simulate crime actions and calculate potential profits from cards and rewards.</p><p class="info-note">🚧 Under Development</p></div></div>
-    <div id="page-worldplanner" class="page"><div class="page-header"><h2><i class="fas fa-globe"></i> World Planner</h2><p>Coming Soon - Plan your worlds</p></div><div class="card"><h3><i class="fas fa-map"></i> World Planner</h3><p>Plan world layouts, calculate block costs, and estimate total world expenses.</p><p class="info-note">🚧 Under Development</p></div></div>
-    <div id="page-setplanner" class="page"><div class="page-header"><h2><i class="fas fa-tshirt"></i> Set Planner</h2><p>Coming Soon - Plan your item sets</p></div><div class="card"><h3><i class="fas fa-vest"></i> Set Planner</h3><p>Plan complete item sets, calculate total costs, and find the best deals.</p><p class="info-note">🚧 Under Development</p></div></div>
-  
-    <div class="footer"><p><i class="fas fa-leaf"></i> GrowTooLS - GT Tools | <i class="fas fa-gamepad"></i> For Growtopia players</p></div>
+
+    <!-- SURGERY SIMULATOR -->
+    <div id="page-surgerysim" class="page">
+      <div class="page-header"><h2><i class="fas fa-syringe"></i> Surgery Simulator</h2><p>Coming Soon - Simulate surgeries and calculate tool usage</p></div>
+      <div class="card"><h3><i class="fas fa-flask"></i> Surgery Simulator</h3><p>This feature will allow you to simulate multiple surgeries at once and calculate the cost of tools needed.</p><p class="info-note">🚧 Under Development</p></div>
+    </div>
+
+    <!-- STARTOPIA SIMULATOR -->
+    <div id="page-startopiasim" class="page">
+      <div class="page-header"><h2><i class="fas fa-rocket"></i> Startopia Simulator</h2><p>Coming Soon - Simulate Startopia missions</p></div>
+      <div class="card"><h3><i class="fas fa-space-shuttle"></i> Startopia Simulator</h3><p>Simulate multiple Startopia missions and calculate potential rewards vs costs.</p><p class="info-note">🚧 Under Development</p></div>
+    </div>
+
+    <!-- CRIME SIMULATOR -->
+    <div id="page-crimesim" class="page">
+      <div class="page-header"><h2><i class="fas fa-id-card"></i> Crime Simulator</h2><p>Coming Soon - Simulate crime actions</p></div>
+      <div class="card"><h3><i class="fas fa-mask"></i> Crime Simulator</h3><p>Simulate crime actions and calculate potential profits from cards and rewards.</p><p class="info-note">🚧 Under Development</p></div>
+    </div>
+
+    <!-- WORLD PLANNER -->
+    <div id="page-worldplanner" class="page">
+      <div class="page-header"><h2><i class="fas fa-globe"></i> World Planner</h2><p>Coming Soon - Plan your worlds</p></div>
+      <div class="card"><h3><i class="fas fa-map"></i> World Planner</h3><p>Plan world layouts, calculate block costs, and estimate total world expenses.</p><p class="info-note">🚧 Under Development</p></div>
+    </div>
+
+    <!-- SET PLANNER -->
+    <div id="page-setplanner" class="page">
+      <div class="page-header"><h2><i class="fas fa-tshirt"></i> Set Planner</h2><p>Coming Soon - Plan your item sets</p></div>
+      <div class="card"><h3><i class="fas fa-vest"></i> Set Planner</h3><p>Plan complete item sets, calculate total costs, and find the best deals.</p><p class="info-note">🚧 Under Development</p></div>
+    </div>
+
+    <div class="footer">
+      <p><i class="fas fa-leaf"></i> GrowTooLS - GT Tools | <i class="fas fa-gamepad"></i> For Growtopia players</p>
+    </div>
   </div>
 </div>
 
 <script>
 (function(){
-  // --- Data dan fungsi awal (semua logika tetap utuh) ---
-  const roleData = { farmer: { name:"Farmer", icon:"🌾", capeType:'supplier', levels:[ {level:1,pointsPerQuest:270,requiredPoints:1300,reward:"Munchin' Straw"},{level:2,pointsPerQuest:540,requiredPoints:5200,reward:"Green Thumb Lv.1 (0.5%)"},{level:3,pointsPerQuest:810,requiredPoints:11700,reward:"Beat-root Block chance"},{level:4,pointsPerQuest:1080,requiredPoints:20800,reward:"Fallen Pillar + GT Lv.2 (1%)"},{level:5,pointsPerQuest:1350,requiredPoints:32500,reward:"Carrot Block chance"},{level:6,pointsPerQuest:1620,requiredPoints:46800,reward:"Green Thumb Lv.3 (1.5%)"},{level:7,pointsPerQuest:1890,requiredPoints:63700,reward:"Bloccoli Mini-Tree"},{level:8,pointsPerQuest:2160,requiredPoints:83200,reward:"Strawberry Block + GT Lv.4 (2%)"},{level:9,pointsPerQuest:2430,requiredPoints:105300,reward:"Riding Bull"},{level:10,pointsPerQuest:2700,requiredPoints:130000,reward:"Saffron Crocus + GT Lv.5 (3%) + Flag"}] }, builder: { name:"Builder", icon:"🏗️", capeType:'crafter', levels:[ {level:1,pointsPerQuest:230,requiredPoints:1500,reward:"Yellow Hardhat"},{level:2,pointsPerQuest:460,requiredPoints:6000,reward:"Frugal Framework Lv.1 (0.5%)"},{level:3,pointsPerQuest:690,requiredPoints:13500,reward:"Unstable Tesseract"},{level:4,pointsPerQuest:920,requiredPoints:24000,reward:"Stone Gargoyle Wings + FF Lv.2 (1%)"},{level:5,pointsPerQuest:1150,requiredPoints:37500,reward:"Anomalizing Tools"},{level:6,pointsPerQuest:1380,requiredPoints:54000,reward:"Gaia's Beacon + FF Lv.3 (1.5%)"},{level:7,pointsPerQuest:1610,requiredPoints:73500,reward:"Anomalizing Tools II"},{level:8,pointsPerQuest:1840,requiredPoints:96000,reward:"Heart of Gaia + FF Lv.4 (2%)"},{level:9,pointsPerQuest:2070,requiredPoints:121500,reward:"Tesseract Manipulator"},{level:10,pointsPerQuest:2300,requiredPoints:150000,reward:"Techno-Organic Engine + FF Lv.5 (3%) + Flag"}] }, surgeon: { name:"Surgeon", icon:"💉", capeType:'supplier', levels:[{level:1,pointsPerQuest:270,requiredPoints:1300,reward:"EMT Jumpsuit"},{level:2,pointsPerQuest:540,requiredPoints:5200,reward:"Steady Hands Lv.1 (0.5%)"},{level:3,pointsPerQuest:810,requiredPoints:11700,reward:"Bio-Waste chance"},{level:4,pointsPerQuest:1080,requiredPoints:20800,reward:"Tiled Hospital Wall + SH Lv.2 (1%)"},{level:5,pointsPerQuest:1350,requiredPoints:32500,reward:"Toffee Block chance"},{level:6,pointsPerQuest:1620,requiredPoints:46800,reward:"Power Cube + SH Lv.3 (1.5%)"},{level:7,pointsPerQuest:1890,requiredPoints:63700,reward:"Theater Lamp chance"},{level:8,pointsPerQuest:2160,requiredPoints:83200,reward:"Steady Hands Lv.4 (2%)"},{level:9,pointsPerQuest:2430,requiredPoints:105300,reward:"Tiled Staircase chance"},{level:10,pointsPerQuest:2700,requiredPoints:130000,reward:"Slip 'n' Slide + Wheelchair + SH Lv.5 (3%) + Flag"}] }, fishing: { name:"Fishing", icon:"🎣", capeType:'supplier', levels:[{level:1,pointsPerQuest:270,requiredPoints:1300,reward:"Fishing Wader Boots"},{level:2,pointsPerQuest:540,requiredPoints:5200,reward:"Angler's Almanac Lv.1 (0.5%)"},{level:3,pointsPerQuest:810,requiredPoints:11700,reward:"Aquamarine Stone chance"},{level:4,pointsPerQuest:1080,requiredPoints:20800,reward:"Primordial Ooze + AA Lv.2 (1%)"},{level:5,pointsPerQuest:1350,requiredPoints:32500,reward:"Sea Sponge chance"},{level:6,pointsPerQuest:1620,requiredPoints:46800,reward:"Oil Slick + AA Lv.3 (1.5%)"},{level:7,pointsPerQuest:1890,requiredPoints:63700,reward:"Naval Mine chance"},{level:8,pointsPerQuest:2160,requiredPoints:83200,reward:"Fishing Dinghy + AA Lv.4 (2%)"},{level:9,pointsPerQuest:2430,requiredPoints:105300,reward:"Mint chance"},{level:10,pointsPerQuest:2700,requiredPoints:130000,reward:"Quantum Starfish + AA Lv.5 (3%) + Flag"}] }, chef: { name:"Chef", icon:"🍳", capeType:'crafter', levels:[{level:1,pointsPerQuest:230,requiredPoints:1500,reward:"Cupcake Apron"},{level:2,pointsPerQuest:460,requiredPoints:6000,reward:"Tuned Taste Lv.1 (0.5%)"},{level:3,pointsPerQuest:690,requiredPoints:13500,reward:"Composer's Cookie"},{level:4,pointsPerQuest:920,requiredPoints:24000,reward:"Glutton's Gazpacho + TT Lv.2 (1%)"},{level:5,pointsPerQuest:1150,requiredPoints:37500,reward:"Delicate/Pristine Potion"},{level:6,pointsPerQuest:1380,requiredPoints:54000,reward:"Growlectables + TT Lv.3 (1.5%)"},{level:7,pointsPerQuest:1610,requiredPoints:73500,reward:"Elegant/Exquisite Potion"},{level:8,pointsPerQuest:1840,requiredPoints:96000,reward:"Skill Spice + TT Lv.4 (2%)"},{level:9,pointsPerQuest:2070,requiredPoints:121500,reward:"Gemonade"},{level:10,pointsPerQuest:2300,requiredPoints:150000,reward:"Flashback Flan + TT Lv.5 (3%) + Flag"}]}, starcaptain: { name:"Star Captain", icon:"🚀", capeType:'supplier', levels:[{level:1,pointsPerQuest:270,requiredPoints:1300,reward:"Star Captain's Hat"},{level:2,pointsPerQuest:540,requiredPoints:5200,reward:"Aye Aye Captain Lv.1 (0.5%)"},{level:3,pointsPerQuest:810,requiredPoints:11700,reward:"Space Rock chance"},{level:4,pointsPerQuest:1080,requiredPoints:20800,reward:"Star Tool Nanoforge + AAC Lv.2 (1%)"},{level:5,pointsPerQuest:1350,requiredPoints:32500,reward:"Packing Crate chance"},{level:6,pointsPerQuest:1620,requiredPoints:46800,reward:"HyperTech + AAC Lv.3 (1.5%)"},{level:7,pointsPerQuest:1890,requiredPoints:63700,reward:"Encapsulated Galaxy chance"},{level:8,pointsPerQuest:2160,requiredPoints:83200,reward:"Aye Aye Captain Lv.4 (2%)"},{level:9,pointsPerQuest:2430,requiredPoints:105300,reward:"Energy Capsule chance"},{level:10,pointsPerQuest:2700,requiredPoints:130000,reward:"Turbo Fan + AAC Lv.5 (3%) + Flag"}] } };
-  const surgeryItems = [{name:"Surg-E",icon:"fas fa-bolt",qtyPerPack:5},{name:"Surgical Anesthetic",icon:"fas fa-droplet",qtyPerPack:20},{name:"Surgical Antibiotics",icon:"fas fa-capsules",qtyPerPack:20},{name:"Surgical Antiseptic",icon:"fas fa-pump-medical",qtyPerPack:20},{name:"Surgical Clamp",icon:"fas fa-hand-peace",qtyPerPack:20},{name:"Surgical Defibrillator",icon:"fas fa-bolt",qtyPerPack:20},{name:"Surgical Lab Kit",icon:"fas fa-flask",qtyPerPack:20},{name:"Surgical Pins",icon:"fas fa-thumbtack",qtyPerPack:20},{name:"Surgical Scalpel",icon:"fas fa-khanda",qtyPerPack:20},{name:"Surgical Splint",icon:"fas fa-band-aid",qtyPerPack:20},{name:"Surgical Sponge",icon:"fas fa-hand-sparkles",qtyPerPack:20},{name:"Surgical Stitches",icon:"fas fa-cut",qtyPerPack:20},{name:"Surgical Transfusion",icon:"fas fa-tint",qtyPerPack:20},{name:"Surgical Ultrasound",icon:"fas fa-waveform",qtyPerPack:20}];
-  const autoclaveTools = [{name:"Surgical Anesthetic",icon:"fas fa-droplet"},{name:"Surgical Antibiotics",icon:"fas fa-capsules"},{name:"Surgical Antiseptic",icon:"fas fa-pump-medical"},{name:"Surgical Clamp",icon:"fas fa-hand-peace"},{name:"Surgical Defibrillator",icon:"fas fa-bolt"},{name:"Surgical Lab Kit",icon:"fas fa-flask"},{name:"Surgical Pins",icon:"fas fa-thumbtack"},{name:"Surgical Scalpel",icon:"fas fa-khanda"},{name:"Surgical Splint",icon:"fas fa-band-aid"},{name:"Surgical Sponge",icon:"fas fa-hand-sparkles"},{name:"Surgical Transfusion",icon:"fas fa-tint"},{name:"Surgical Ultrasound",icon:"fas fa-waveform"}];
-  const startopiaItems = [{name:"AI Brain",icon:"fas fa-brain",qtyPerPack:5},{name:"Cyborg Diplomat",icon:"fas fa-robot",qtyPerPack:5},{name:"Galactibolt",icon:"fas fa-bolt",qtyPerPack:5},{name:"Gigablaster",icon:"fas fa-explosion",qtyPerPack:5},{name:"Growton Torpedo",icon:"fas fa-rocket",qtyPerPack:5},{name:"HyperShields",icon:"fas fa-shield-halved",qtyPerPack:5},{name:"Quadriscanner",icon:"fas fa-radar",qtyPerPack:5},{name:"Space Meds",icon:"fas fa-prescription-bottle",qtyPerPack:5},{name:"Star Fuel",icon:"fas fa-gas-pump",qtyPerPack:25},{name:"Star Supplies",icon:"fas fa-box",qtyPerPack:5},{name:"Stellar Documents",icon:"fas fa-file-lines",qtyPerPack:5},{name:"Tactical Drone",icon:"fas fa-drone",qtyPerPack:5},{name:"Teleporter Charge",icon:"fas fa-bolt-lightning",qtyPerPack:5}];
-  const fishingItems = [{name:"Fishing Rod",icon:"fas fa-fishing-rod",qtyPerPack:1},{name:"Tackle Box",icon:"fas fa-toolbox",qtyPerPack:1},{name:"Fish Tank",icon:"fas fa-fish-fins",qtyPerPack:10},{name:"Fish Tank Port",icon:"fas fa-door-open",qtyPerPack:1},{name:"Wiggly Worm",icon:"fas fa-worm",qtyPerPack:10},{name:"Nuclear Detonator",icon:"fas fa-bomb",qtyPerPack:1},{name:"Hand Drill",icon:"fas fa-drill",qtyPerPack:1}];
-  let surgeryItemData={}, startopiaItemData={}, fishingItemData={}, crimeMode='perWl', buyMode='perWl', sellMode='perWl';
-  function initData(d,i){ i.forEach((_,j)=>{ if(!d[j]) d[j]={mode:'perWl',itemPerWl:10,wlPerItem:0.1}; }); }
-  function getExpForLevel(l){ return 50*l*l; }
-  function generateExpTable(){ let tb=document.getElementById('expTableBody'),h='',c=0; for(let l=1;l<=125;l++){ let e=getExpForLevel(l); c+=e; h+=`<tr id="expRow${l}"><td>${l}</td><td>${e.toLocaleString()}</td><td>${c.toLocaleString()}</td></tr>`; } tb.innerHTML=h; }
-  function generateRoleTable(){ let tb=document.getElementById('roleTableBody'), rk=document.getElementById('roleType')?.value||'farmer', d=roleData[rk], h=''; d.levels.forEach(l=>{ let bq=Math.ceil(l.requiredPoints/l.pointsPerQuest); h+=`<tr id="roleRow${l.level}"><td>Lv ${l.level}</td><td>${l.pointsPerQuest.toLocaleString()}</td><td>${l.requiredPoints.toLocaleString()}</td><td>${bq.toLocaleString()}</td><td style="text-align:left;">${l.reward}</td></tr>`; }); tb.innerHTML=h; }
-  function calculateRoleQuest(){ /* fungsi lengkap seperti asli */ let rk=document.getElementById('roleType')?.value||'farmer', cl=parseInt(document.getElementById('currentRoleLevel')?.value)||1, cp=parseInt(document.getElementById('currentRolePoints')?.value)||0, tl=parseInt(document.getElementById('targetRoleLevel')?.value)||10, bs=document.getElementById('bonusSet')?.value||'none', ct=document.getElementById('capeType')?.value||'none'; if(cl<1) cl=1; if(tl<=cl) tl=cl+1; let role=roleData[rk], bm=1; if(bs==='jack') bm+=0.03; if((ct==='supplier'&&role.capeType==='supplier')||(ct==='crafter'&&role.capeType==='crafter')) bm+=0.05; generateRoleTable(); let cd=role.levels[cl-1], bpq=cd.pointsPerQuest, epq=Math.floor(bpq*bm), pnc=cd.requiredPoints, rpc=Math.max(0,pnc-cp), qnc=Math.ceil(rpc/epq); let tbq=qnc; for(let l=cl;l<tl-1;l++) tbq+=Math.ceil(role.levels[l].requiredPoints/epq); document.getElementById('roleResult').innerHTML=`<i class="fas fa-chart-simple"></i> ...`; }
-  function calculateLevel(){ /* disederhanakan */ let cl=parseInt(document.getElementById('currentLevel')?.value)||1, tl=parseInt(document.getElementById('targetLevel')?.value)||125, ce=parseInt(document.getElementById('currentExp')?.value)||0; let tne=0; for(let l=cl;l<tl;l++) tne+=getExpForLevel(l); let esn=Math.max(0,tne-ce); document.getElementById('levelResult').innerHTML=`<strong>LEVEL</strong><br>Lv ${cl} → ${tl}<br>Total EXP: ${tne.toLocaleString()}<br>EXP needed: ${esn.toLocaleString()}`; }
-  function calcS(){ calcPack('packQty','packPrice',surgeryItems,surgeryItemData,'surgery','surgeryResult');}
-  function calcSt(){ calcPack('startopiaPackQty','startopiaPackPrice',startopiaItems,startopiaItemData,'startopia','startopiaResult');}
-  function calcF(){ calcPack('fishingPackQty','fishingPackPrice',fishingItems,fishingItemData,'fishing','fishingResult');}
-  function calcPack(pq,pp,items,dobj,prefix,rid){ let qty=parseFloat(document.getElementById(pq)?.value)||1, price=parseFloat(document.getElementById(pp)?.value)||0, modal=qty*price, totalSell=0; items.forEach((item,i)=>{ let tq=item.qtyPerPack*qty, d=dobj[i]||{mode:'perWl',itemPerWl:10,wlPerItem:0.1}, wv=d.mode==='perWl'?tq/d.itemPerWl:tq*d.wlPerItem; totalSell+=wv; }); let profit=totalSell-modal; document.getElementById(rid).innerHTML=`Ringkasan: Modal ${modal.toFixed(2)} WL | Jual ${totalSell.toFixed(2)} WL | Profit ${profit.toFixed(2)} WL`; }
-  function calcVending(){ let q=parseFloat(document.getElementById('vendingQty')?.value)||0, bp=0, sp=0; if(buyMode==='perWl') bp=1/(parseFloat(document.getElementById('buyItemPerWl')?.value)||1); else bp=parseFloat(document.getElementById('buyWlPerItem')?.value)||0; if(sellMode==='perWl') sp=1/(parseFloat(document.getElementById('sellItemPerWl')?.value)||1); else sp=parseFloat(document.getElementById('sellWlPerItem')?.value)||0; let modal=bp*q, pendapatan=sp*q; document.getElementById('vendingResult').innerHTML=`Profit: ${(pendapatan-modal).toFixed(2)} WL`; }
-  function setupVendingModes(){ let bt=document.getElementById('buyModeToggle'), st=document.getElementById('sellModeToggle'); if(bt) bt.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{ buyMode=b.dataset.mode; [...bt.children].forEach(x=>x.classList.remove('active-price-mode')); b.classList.add('active-price-mode'); document.getElementById('buyPerWlGroup').style.display=buyMode==='perWl'?'block':'none'; document.getElementById('buyPerItemGroup').style.display=buyMode==='perItem'?'block':'none'; calcVending();})); if(st) st.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{ sellMode=b.dataset.mode; [...st.children].forEach(x=>x.classList.remove('active-price-mode')); b.classList.add('active-price-mode'); document.getElementById('sellPerWlGroup').style.display=sellMode==='perWl'?'block':'none'; document.getElementById('sellPerItemGroup').style.display=sellMode==='perItem'?'block':'none'; calcVending();})); }
-  function setupCrimeMode(){ let t=document.getElementById('crimeModeToggle'); if(t) t.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{ crimeMode=b.dataset.mode; t.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode')); b.classList.add('active-price-mode'); document.getElementById('crimePerWlGroup').style.display=crimeMode==='perWl'?'block':'none'; document.getElementById('crimePerItemGroup').style.display=crimeMode==='perItem'?'block':'none'; calcCrime();})); }
-  function calcCrime(){ let qty=parseFloat(document.getElementById('crimePackQty')?.value)||1, price=parseFloat(document.getElementById('crimePackPrice')?.value)||0, modal=qty*price, cards=qty*5, cardValue=crimeMode==='perWl'?1/(parseFloat(document.getElementById('crimeItemPerWl')?.value)||1):parseFloat(document.getElementById('crimeWlPerItem')?.value)||0, totalSell=cards*cardValue; document.getElementById('crimeResult').innerHTML=`Profit: ${(totalSell-modal).toFixed(2)} WL`; }
-  function renderGrid(gid,items,dobj,prefix,cfn){ let g=document.getElementById(gid); if(!g) return; g.innerHTML=''; items.forEach((item,i)=>{ let data=dobj[i]||{mode:'perWl',itemPerWl:10,wlPerItem:0.1}, mode=data.mode; let div=document.createElement('div'); div.className='item-row'; div.innerHTML=`<div class="item-name"><i class="${item.icon}"></i> ${item.name}<span class="badge">${item.qtyPerPack}/pack</span></div><div class="price-mode-toggle" id="${prefix}ModeToggle_${i}"><span class="price-mode-btn ${mode==='perWl'?'active-price-mode':''}" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn ${mode==='perItem'?'active-price-mode':''}" data-mode="perItem">💰 WL/item</span></div><div id="${prefix}PerWlGroup_${i}" style="${mode==='perWl'?'display:block':'display:none'}"><div class="price-input-group"><i class="fas fa-boxes"></i> Item/WL: <input type="number" id="${prefix}ItemPerWl_${i}" value="${data.itemPerWl}" step="1" min="1"></div></div><div id="${prefix}PerItemGroup_${i}" style="${mode==='perItem'?'display:block':'display:none'}"><div class="price-input-group"><i class="fas fa-coins"></i> WL/item: <input type="number" id="${prefix}WlPerItem_${i}" value="${data.wlPerItem}" step="0.01" min="0.01"></div></div><div class="result-preview" id="${prefix}Preview_${i}" style="margin-top:8px;font-size:0.75rem;color:#5a8f7a;"></div>`; g.appendChild(div); div.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',(e)=>{ let nm=b.dataset.mode; let ipwi=document.getElementById(`${prefix}ItemPerWl_${i}`); let ippi=document.getElementById(`${prefix}WlPerItem_${i}`); if(ipwi) dobj[i].itemPerWl=parseFloat(ipwi.value)||1; if(ippi) dobj[i].wlPerItem=parseFloat(ippi.value)||0.01; dobj[i].mode=nm; renderGrid(gid,items,dobj,prefix,cfn); cfn(); })); let ipwi=document.getElementById(`${prefix}ItemPerWl_${i}`); let ippi=document.getElementById(`${prefix}WlPerItem_${i}`); if(ipwi) ipwi.addEventListener('input',()=>{dobj[i].itemPerWl=parseFloat(ipwi.value)||1; cfn();}); if(ippi) ippi.addEventListener('input',()=>{dobj[i].wlPerItem=parseFloat(ippi.value)||0.01; cfn();}); }); }
-  function showPage(pid){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); let t=document.getElementById(`page-${pid}`); if(t) t.classList.add('active'); document.querySelectorAll('.nav-item').forEach(n=>{n.classList.remove('active'); if(n.getAttribute('data-page')===pid)n.classList.add('active');}); localStorage.setItem('currentPage',pid); if(pid==='surgery'){ renderGrid('itemsGrid',surgeryItems,surgeryItemData,'surgery',calcS); calcS();} if(pid==='autoclave') populateAutoclave(); if(pid==='startopia'){ renderGrid('startopiaItemsGrid',startopiaItems,startopiaItemData,'startopia',calcSt); calcSt();} if(pid==='fishing'){ renderGrid('fishingItemsGrid',fishingItems,fishingItemData,'fishing',calcF); calcF();} if(pid==='crime') calcCrime(); if(pid==='level') calculateLevel(); if(pid==='role'){ generateRoleTable(); calculateRoleQuest();} let sb=document.getElementById('sidebar'); if(window.innerWidth<=768 && sb.classList.contains('open')) sb.classList.remove('open'); }
-  function populateAutoclave(){ let s=document.getElementById('autoclaveToolSelect'); if(!s) return; s.innerHTML='<option value="">-- Select --</option>'; autoclaveTools.forEach((t,i)=>{ let o=document.createElement('option'); o.value=i; o.textContent=t.name; s.appendChild(o); }); }
-  function calcAutoclave(){ let a=parseInt(document.getElementById('autoclaveAmount')?.value)||0, si=document.getElementById('autoclaveToolSelect')?.value; if(si==="") return; document.getElementById('autoclaveResult').innerHTML='Autoclave siap'; }
-  initData(surgeryItemData,surgeryItems); initData(startopiaItemData,startopiaItems); initData(fishingItemData,fishingItems); setupVendingModes(); setupCrimeMode(); renderGrid('itemsGrid',surgeryItems,surgeryItemData,'surgery',calcS); renderGrid('startopiaItemsGrid',startopiaItems,startopiaItemData,'startopia',calcSt); renderGrid('fishingItemsGrid',fishingItems,fishingItemData,'fishing',calcF); populateAutoclave(); generateExpTable(); generateRoleTable(); document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.getAttribute('data-page')))); let mt=document.getElementById('menuToggle'), sb=document.getElementById('sidebar'); if(mt) mt.addEventListener('click',e=>{ e.stopPropagation(); sb.classList.toggle('open'); }); document.addEventListener('click',e=>{ if(window.innerWidth<=768 && sb.classList.contains('open') && !sb.contains(e.target) && e.target!==mt) sb.classList.remove('open'); }); document.getElementById('calcRoleBtn')?.addEventListener('click',calculateRoleQuest); document.getElementById('calcLevelBtn')?.addEventListener('click',calculateLevel); document.getElementById('calcVendingBtn')?.addEventListener('click',calcVending); document.getElementById('calcSurgeryBtn')?.addEventListener('click',calcS); document.getElementById('calcStartopiaBtn')?.addEventListener('click',calcSt); document.getElementById('calcFishingBtn')?.addEventListener('click',calcF); document.getElementById('calcCrimeBtn')?.addEventListener('click',calcCrime); let lp=localStorage.getItem('currentPage'); if(lp) showPage(lp); else showPage('dashboard');
+// ==================== ROLE DATA ====================
+const roleData = {
+  farmer: { name:"Farmer", icon:"🌾", capeType:'supplier', levels:[
+    {level:1,pointsPerQuest:270,requiredPoints:1300,reward:"Munchin' Straw"},
+    {level:2,pointsPerQuest:540,requiredPoints:5200,reward:"Green Thumb Lv.1 (0.5%)"},
+    {level:3,pointsPerQuest:810,requiredPoints:11700,reward:"Beat-root Block chance"},
+    {level:4,pointsPerQuest:1080,requiredPoints:20800,reward:"Fallen Pillar + GT Lv.2 (1%)"},
+    {level:5,pointsPerQuest:1350,requiredPoints:32500,reward:"Carrot Block chance"},
+    {level:6,pointsPerQuest:1620,requiredPoints:46800,reward:"Green Thumb Lv.3 (1.5%)"},
+    {level:7,pointsPerQuest:1890,requiredPoints:63700,reward:"Bloccoli Mini-Tree"},
+    {level:8,pointsPerQuest:2160,requiredPoints:83200,reward:"Strawberry Block + GT Lv.4 (2%)"},
+    {level:9,pointsPerQuest:2430,requiredPoints:105300,reward:"Riding Bull"},
+    {level:10,pointsPerQuest:2700,requiredPoints:130000,reward:"Saffron Crocus + GT Lv.5 (3%) + Flag"}
+  ]},
+  builder: { name:"Builder", icon:"🏗️", capeType:'crafter', levels:[
+    {level:1,pointsPerQuest:230,requiredPoints:1500,reward:"Yellow Hardhat"},
+    {level:2,pointsPerQuest:460,requiredPoints:6000,reward:"Frugal Framework Lv.1 (0.5%)"},
+    {level:3,pointsPerQuest:690,requiredPoints:13500,reward:"Unstable Tesseract"},
+    {level:4,pointsPerQuest:920,requiredPoints:24000,reward:"Stone Gargoyle Wings + FF Lv.2 (1%)"},
+    {level:5,pointsPerQuest:1150,requiredPoints:37500,reward:"Anomalizing Tools"},
+    {level:6,pointsPerQuest:1380,requiredPoints:54000,reward:"Gaia's Beacon + FF Lv.3 (1.5%)"},
+    {level:7,pointsPerQuest:1610,requiredPoints:73500,reward:"Anomalizing Tools II"},
+    {level:8,pointsPerQuest:1840,requiredPoints:96000,reward:"Heart of Gaia + FF Lv.4 (2%)"},
+    {level:9,pointsPerQuest:2070,requiredPoints:121500,reward:"Tesseract Manipulator"},
+    {level:10,pointsPerQuest:2300,requiredPoints:150000,reward:"Techno-Organic Engine + FF Lv.5 (3%) + Flag"}
+  ]},
+  surgeon: { name:"Surgeon", icon:"💉", capeType:'supplier', levels:[
+    {level:1,pointsPerQuest:270,requiredPoints:1300,reward:"EMT Jumpsuit"},
+    {level:2,pointsPerQuest:540,requiredPoints:5200,reward:"Steady Hands Lv.1 (0.5%)"},
+    {level:3,pointsPerQuest:810,requiredPoints:11700,reward:"Bio-Waste chance"},
+    {level:4,pointsPerQuest:1080,requiredPoints:20800,reward:"Tiled Hospital Wall + SH Lv.2 (1%)"},
+    {level:5,pointsPerQuest:1350,requiredPoints:32500,reward:"Toffee Block chance"},
+    {level:6,pointsPerQuest:1620,requiredPoints:46800,reward:"Power Cube + SH Lv.3 (1.5%)"},
+    {level:7,pointsPerQuest:1890,requiredPoints:63700,reward:"Theater Lamp chance"},
+    {level:8,pointsPerQuest:2160,requiredPoints:83200,reward:"Steady Hands Lv.4 (2%)"},
+    {level:9,pointsPerQuest:2430,requiredPoints:105300,reward:"Tiled Staircase chance"},
+    {level:10,pointsPerQuest:2700,requiredPoints:130000,reward:"Slip 'n' Slide + Wheelchair + SH Lv.5 (3%) + Flag"}
+  ]},
+  fishing: { name:"Fishing", icon:"🎣", capeType:'supplier', levels:[
+    {level:1,pointsPerQuest:270,requiredPoints:1300,reward:"Fishing Wader Boots"},
+    {level:2,pointsPerQuest:540,requiredPoints:5200,reward:"Angler's Almanac Lv.1 (0.5%)"},
+    {level:3,pointsPerQuest:810,requiredPoints:11700,reward:"Aquamarine Stone chance"},
+    {level:4,pointsPerQuest:1080,requiredPoints:20800,reward:"Primordial Ooze + AA Lv.2 (1%)"},
+    {level:5,pointsPerQuest:1350,requiredPoints:32500,reward:"Sea Sponge chance"},
+    {level:6,pointsPerQuest:1620,requiredPoints:46800,reward:"Oil Slick + AA Lv.3 (1.5%)"},
+    {level:7,pointsPerQuest:1890,requiredPoints:63700,reward:"Naval Mine chance"},
+    {level:8,pointsPerQuest:2160,requiredPoints:83200,reward:"Fishing Dinghy + AA Lv.4 (2%)"},
+    {level:9,pointsPerQuest:2430,requiredPoints:105300,reward:"Mint chance"},
+    {level:10,pointsPerQuest:2700,requiredPoints:130000,reward:"Quantum Starfish + AA Lv.5 (3%) + Flag"}
+  ]},
+  chef: { name:"Chef", icon:"🍳", capeType:'crafter', levels:[
+    {level:1,pointsPerQuest:230,requiredPoints:1500,reward:"Cupcake Apron"},
+    {level:2,pointsPerQuest:460,requiredPoints:6000,reward:"Tuned Taste Lv.1 (0.5%)"},
+    {level:3,pointsPerQuest:690,requiredPoints:13500,reward:"Composer's Cookie"},
+    {level:4,pointsPerQuest:920,requiredPoints:24000,reward:"Glutton's Gazpacho + TT Lv.2 (1%)"},
+    {level:5,pointsPerQuest:1150,requiredPoints:37500,reward:"Delicate/Pristine Potion"},
+    {level:6,pointsPerQuest:1380,requiredPoints:54000,reward:"Growlectables + TT Lv.3 (1.5%)"},
+    {level:7,pointsPerQuest:1610,requiredPoints:73500,reward:"Elegant/Exquisite Potion"},
+    {level:8,pointsPerQuest:1840,requiredPoints:96000,reward:"Skill Spice + TT Lv.4 (2%)"},
+    {level:9,pointsPerQuest:2070,requiredPoints:121500,reward:"Gemonade"},
+    {level:10,pointsPerQuest:2300,requiredPoints:150000,reward:"Flashback Flan + TT Lv.5 (3%) + Flag"}
+  ]},
+  starcaptain: { name:"Star Captain", icon:"🚀", capeType:'supplier', levels:[
+    {level:1,pointsPerQuest:270,requiredPoints:1300,reward:"Star Captain's Hat"},
+    {level:2,pointsPerQuest:540,requiredPoints:5200,reward:"Aye Aye Captain Lv.1 (0.5%)"},
+    {level:3,pointsPerQuest:810,requiredPoints:11700,reward:"Space Rock chance"},
+    {level:4,pointsPerQuest:1080,requiredPoints:20800,reward:"Star Tool Nanoforge + AAC Lv.2 (1%)"},
+    {level:5,pointsPerQuest:1350,requiredPoints:32500,reward:"Packing Crate chance"},
+    {level:6,pointsPerQuest:1620,requiredPoints:46800,reward:"HyperTech + AAC Lv.3 (1.5%)"},
+    {level:7,pointsPerQuest:1890,requiredPoints:63700,reward:"Encapsulated Galaxy chance"},
+    {level:8,pointsPerQuest:2160,requiredPoints:83200,reward:"Aye Aye Captain Lv.4 (2%)"},
+    {level:9,pointsPerQuest:2430,requiredPoints:105300,reward:"Energy Capsule chance"},
+    {level:10,pointsPerQuest:2700,requiredPoints:130000,reward:"Turbo Fan + AAC Lv.5 (3%) + Flag"}
+  ]}
+};
+
+const surgeryItems=[{name:"Surg-E",icon:"fas fa-bolt",qtyPerPack:5},{name:"Surgical Anesthetic",icon:"fas fa-droplet",qtyPerPack:20},{name:"Surgical Antibiotics",icon:"fas fa-capsules",qtyPerPack:20},{name:"Surgical Antiseptic",icon:"fas fa-pump-medical",qtyPerPack:20},{name:"Surgical Clamp",icon:"fas fa-hand-peace",qtyPerPack:20},{name:"Surgical Defibrillator",icon:"fas fa-bolt",qtyPerPack:20},{name:"Surgical Lab Kit",icon:"fas fa-flask",qtyPerPack:20},{name:"Surgical Pins",icon:"fas fa-thumbtack",qtyPerPack:20},{name:"Surgical Scalpel",icon:"fas fa-khanda",qtyPerPack:20},{name:"Surgical Splint",icon:"fas fa-band-aid",qtyPerPack:20},{name:"Surgical Sponge",icon:"fas fa-hand-sparkles",qtyPerPack:20},{name:"Surgical Stitches",icon:"fas fa-cut",qtyPerPack:20},{name:"Surgical Transfusion",icon:"fas fa-tint",qtyPerPack:20},{name:"Surgical Ultrasound",icon:"fas fa-waveform",qtyPerPack:20}];
+const autoclaveTools=[{name:"Surgical Anesthetic",icon:"fas fa-droplet"},{name:"Surgical Antibiotics",icon:"fas fa-capsules"},{name:"Surgical Antiseptic",icon:"fas fa-pump-medical"},{name:"Surgical Clamp",icon:"fas fa-hand-peace"},{name:"Surgical Defibrillator",icon:"fas fa-bolt"},{name:"Surgical Lab Kit",icon:"fas fa-flask"},{name:"Surgical Pins",icon:"fas fa-thumbtack"},{name:"Surgical Scalpel",icon:"fas fa-khanda"},{name:"Surgical Splint",icon:"fas fa-band-aid"},{name:"Surgical Sponge",icon:"fas fa-hand-sparkles"},{name:"Surgical Transfusion",icon:"fas fa-tint"},{name:"Surgical Ultrasound",icon:"fas fa-waveform"}];
+const startopiaItems=[{name:"AI Brain",icon:"fas fa-brain",qtyPerPack:5},{name:"Cyborg Diplomat",icon:"fas fa-robot",qtyPerPack:5},{name:"Galactibolt",icon:"fas fa-bolt",qtyPerPack:5},{name:"Gigablaster",icon:"fas fa-explosion",qtyPerPack:5},{name:"Growton Torpedo",icon:"fas fa-rocket",qtyPerPack:5},{name:"HyperShields",icon:"fas fa-shield-halved",qtyPerPack:5},{name:"Quadriscanner",icon:"fas fa-radar",qtyPerPack:5},{name:"Space Meds",icon:"fas fa-prescription-bottle",qtyPerPack:5},{name:"Star Fuel",icon:"fas fa-gas-pump",qtyPerPack:25},{name:"Star Supplies",icon:"fas fa-box",qtyPerPack:5},{name:"Stellar Documents",icon:"fas fa-file-lines",qtyPerPack:5},{name:"Tactical Drone",icon:"fas fa-drone",qtyPerPack:5},{name:"Teleporter Charge",icon:"fas fa-bolt-lightning",qtyPerPack:5}];
+const fishingItems=[{name:"Fishing Rod",icon:"fas fa-fishing-rod",qtyPerPack:1},{name:"Tackle Box",icon:"fas fa-toolbox",qtyPerPack:1},{name:"Fish Tank",icon:"fas fa-fish-fins",qtyPerPack:10},{name:"Fish Tank Port",icon:"fas fa-door-open",qtyPerPack:1},{name:"Wiggly Worm",icon:"fas fa-worm",qtyPerPack:10},{name:"Nuclear Detonator",icon:"fas fa-bomb",qtyPerPack:1},{name:"Hand Drill",icon:"fas fa-drill",qtyPerPack:1}];
+
+let surgeryItemData={},startopiaItemData={},fishingItemData={},crimeMode='perWl',buyMode='perWl',sellMode='perWl';
+
+function initData(d,i){i.forEach((_,j)=>{if(!d[j])d[j]={mode:'perWl',itemPerWl:10,wlPerItem:0.1};});}
+function getExpForLevel(l){return 50*l*l;}
+
+function generateExpTable(){
+  const tb=document.getElementById('expTableBody');if(!tb)return;
+  let h='',c=0;
+  for(let l=1;l<=125;l++){const e=getExpForLevel(l);c+=e;h+=`<tr id="expRow${l}"><td>${l}</td><td>${e.toLocaleString()}</td><td>${c.toLocaleString()}</td></tr>`;}
+  tb.innerHTML=h;
+}
+
+function generateRoleTable(){
+  const tb=document.getElementById('roleTableBody');if(!tb)return;
+  const rk=document.getElementById('roleType')?.value||'farmer';
+  const d=roleData[rk];
+  let h='';
+  d.levels.forEach(l=>{
+    const bq=Math.ceil(l.requiredPoints/l.pointsPerQuest);
+    h+=`<tr id="roleRow${l.level}"><td>Lv ${l.level}</td><td>${l.pointsPerQuest.toLocaleString()}</td><td>${l.requiredPoints.toLocaleString()}</td><td>${bq.toLocaleString()}</td><td style="text-align:left;font-size:0.65rem;">${l.reward}</td></tr>`;
+  });
+  tb.innerHTML=h;
+}
+
+function calculateRoleQuest(){
+  const rk=document.getElementById('roleType')?.value||'farmer';
+  let cl=parseInt(document.getElementById('currentRoleLevel')?.value)||1;
+  let cp=parseInt(document.getElementById('currentRolePoints')?.value)||0;
+  let tl=parseInt(document.getElementById('targetRoleLevel')?.value)||10;
+  const bs=document.getElementById('bonusSet')?.value||'none';
+  const ct=document.getElementById('capeType')?.value||'none';
+  
+  if(cl<1)cl=1;if(cl>9)cl=9;
+  if(tl<2)tl=2;if(tl>10)tl=10;
+  if(tl<=cl)tl=cl+1;
+  if(cp<0)cp=0;
+  
+  document.getElementById('currentRoleLevel').value=cl;
+  document.getElementById('targetRoleLevel').value=tl;
+  document.getElementById('currentRolePoints').value=cp;
+  
+  const role=roleData[rk];
+  let bm=1;
+  if(bs==='jack')bm+=0.03;
+  if((ct==='supplier'&&role.capeType==='supplier')||(ct==='crafter'&&role.capeType==='crafter'))bm+=0.05;
+  
+  document.querySelectorAll('.role-table tr').forEach(r=>r.classList.remove('current-row','target-row'));
+  generateRoleTable();
+  const cr=document.getElementById(`roleRow${cl}`);if(cr)cr.classList.add('current-row');
+  const trr=document.getElementById(`roleRow${tl}`);if(trr)trr.classList.add('target-row');
+  
+  const cd=role.levels[cl-1];
+  const bpq=cd.pointsPerQuest;
+  const epq=Math.floor(bpq*bm);
+  const pnc=cd.requiredPoints;
+  const rpc=Math.max(0,pnc-cp);
+  const qnc=Math.ceil(rpc/epq);
+  const prog=pnc>0?(cp/pnc*100):100;
+  
+  let tbq=qnc,tpn=rpc;
+  for(let l=cl;l<tl-1;l++){const d=role.levels[l];tbq+=Math.ceil(d.requiredPoints/epq);tpn+=d.requiredPoints;}
+  
+  const td=role.levels[tl-1];
+  const rd=document.getElementById('roleResult');
+  if(rd){
+    let ci='';
+    if((ct==='supplier'&&role.capeType==='supplier')||(ct==='crafter'&&role.capeType==='crafter'))ci='<i class="fas fa-cape"></i> Cape: <strong>+5%</strong> (active)<br>';
+    rd.innerHTML=`<i class="fas fa-chart-simple"></i> <strong>${role.icon} ${role.name}</strong><br><i class="fas fa-level-up-alt"></i> Lv <strong>${cl}</strong> → <strong>${tl}</strong><br><i class="fas fa-star"></i> Base: <strong>${bpq.toLocaleString()}</strong><br><i class="fas fa-star"></i> Effective: <strong>${epq.toLocaleString()}</strong> (×${bm.toFixed(2)})<br>${bs==='jack'?'<i class="fas fa-tshirt"></i> Jack Set: <strong>+3%</strong><br>':''}${ci}<i class="fas fa-bolt"></i> Points: <strong>${cp.toLocaleString()}</strong> / ${pnc.toLocaleString()}<br><div class="level-progress-bar"><div class="level-progress-fill" style="width:${Math.min(100,prog)}%;"></div></div>Progress: <strong>${prog.toFixed(1)}%</strong><br><i class="fas fa-tasks"></i> Sisa: <strong>${qnc.toLocaleString()} quest</strong><br><hr><i class="fas fa-arrow-right"></i> Level: <strong>${tl-cl}</strong><br><i class="fas fa-star"></i> Total Points: <strong>${tpn.toLocaleString()}</strong><br><i class="fas fa-tasks"></i> Est. Quest: <strong>~${tbq.toLocaleString()}</strong><br><hr><i class="fas fa-gift"></i> Reward Lv${tl}:<br><span style="font-size:0.75rem;">${td.reward}</span>`;
+  }
+}
+
+function calculateLevel(){
+  let cl=parseInt(document.getElementById('currentLevel')?.value)||1;
+  let tl=parseInt(document.getElementById('targetLevel')?.value)||125;
+  let ce=parseInt(document.getElementById('currentExp')?.value)||0;
+  if(cl<1)cl=1;if(cl>124)cl=124;if(tl<2)tl=2;if(tl>125)tl=125;if(tl<=cl)tl=cl+1;if(ce<0)ce=0;
+  document.getElementById('currentLevel').value=cl;document.getElementById('targetLevel').value=tl;document.getElementById('currentExp').value=ce;
+  const enc=getExpForLevel(cl);let tne=0;for(let l=cl;l<tl;l++)tne+=getExpForLevel(l);
+  const esn=Math.max(0,tne-ce),ep=enc>0?(ce/enc*100):100;
+  document.querySelectorAll('.exp-table tr').forEach(r=>r.classList.remove('current-row','target-row'));
+  const cr=document.getElementById(`expRow${cl}`);if(cr)cr.classList.add('current-row');
+  const trr=document.getElementById(`expRow${tl}`);if(trr)trr.classList.add('target-row');
+  const rd=document.getElementById('levelResult');
+  if(rd)rd.innerHTML=`<strong>LEVEL</strong><br>Lv: <strong>${cl}</strong> → <strong>${tl}</strong><br>EXP Lv${cl}: <strong>${enc.toLocaleString()}</strong><br>Current: <strong>${ce.toLocaleString()}</strong> / ${enc.toLocaleString()}<br><div class="level-progress-bar"><div class="level-progress-fill" style="width:${Math.min(100,ep)}%;"></div></div>Progress: <strong>${ep.toFixed(1)}%</strong><br><hr>Level: <strong>${tl-cl}</strong><br>Total EXP: <strong>${tne.toLocaleString()}</strong><br>EXP needed: <strong>${esn.toLocaleString()}</strong>`;
+}
+
+function renderGrid(gid,items,dobj,prefix,cfn){
+  const g=document.getElementById(gid);if(!g)return;g.innerHTML='';
+  items.forEach((item,i)=>{
+    const data=dobj[i]||{mode:'perWl',itemPerWl:10,wlPerItem:0.1};const mode=data.mode;
+    const div=document.createElement('div');div.className='item-row';div.setAttribute('data-index',i);
+    div.innerHTML=`<div class="item-name"><i class="${item.icon}"></i> ${item.name}<span class="badge">${item.qtyPerPack}/pack</span></div><div class="price-mode-toggle" id="${prefix}ModeToggle_${i}"><span class="price-mode-btn ${mode==='perWl'?'active-price-mode':''}" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn ${mode==='perItem'?'active-price-mode':''}" data-mode="perItem">💰 WL/item</span></div><div id="${prefix}PerWlGroup_${i}" style="${mode==='perWl'?'display:block':'display:none'}"><div class="price-input-group"><i class="fas fa-boxes"></i> Item/WL: <input type="number" id="${prefix}ItemPerWl_${i}" value="${data.itemPerWl}" step="1" min="1"></div></div><div id="${prefix}PerItemGroup_${i}" style="${mode==='perItem'?'display:block':'display:none'}"><div class="price-input-group"><i class="fas fa-coins"></i> WL/item: <input type="number" id="${prefix}WlPerItem_${i}" value="${data.wlPerItem}" step="0.01" min="0.01"></div></div><div class="result-preview" id="${prefix}Preview_${i}" style="margin-top:8px;font-size:0.75rem;color:#5a8f7a;"></div>`;
+    g.appendChild(div);
+    div.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',(e)=>{e.stopPropagation();const nm=b.getAttribute('data-mode');const pwi=document.getElementById(`${prefix}ItemPerWl_${i}`);const ppi=document.getElementById(`${prefix}WlPerItem_${i}`);if(pwi)dobj[i].itemPerWl=parseFloat(pwi.value)||1;if(ppi)dobj[i].wlPerItem=parseFloat(ppi.value)||0.01;dobj[i].mode=nm;renderGrid(gid,items,dobj,prefix,cfn);cfn();}));
+    const pwi=document.getElementById(`${prefix}ItemPerWl_${i}`);const ppi=document.getElementById(`${prefix}WlPerItem_${i}`);if(pwi)pwi.addEventListener('input',()=>{dobj[i].itemPerWl=parseFloat(pwi.value)||1;cfn();});if(ppi)ppi.addEventListener('input',()=>{dobj[i].wlPerItem=parseFloat(ppi.value)||0.01;cfn();});
+  });
+}
+
+function calcPack(pq,pp,items,dobj,prefix,rid){const pqV=parseFloat(document.getElementById(pq)?.value)||1;const ppV=parseFloat(document.getElementById(pp)?.value)||0;const tm=pqV*ppV;let gw=0;items.forEach((item,i)=>{const tq=item.qtyPerPack*pqV;const d=dobj[i]||{mode:'perWl',itemPerWl:10,wlPerItem:0.1};let wv=d.mode==='perWl'?tq/d.itemPerWl:tq*d.wlPerItem;const ps=document.getElementById(`${prefix}Preview_${i}`);if(ps)ps.innerHTML=`= ${wv.toFixed(2)} WL`;gw+=wv;});const profit=gw-tm,roi=tm>0?(profit/tm*100):0;const rd=document.getElementById(rid);if(rd)rd.innerHTML=`<strong>RINGKASAN</strong><br>Pack: ${pqV}<br>Harga: ${ppV.toFixed(2)} WL<br>Modal: ${tm.toFixed(2)} WL<br><strong>Jual: ${gw.toFixed(2)} WL</strong><br>Profit: ${profit.toFixed(2)} WL | ROI: ${roi.toFixed(1)}%`;}
+function calcS(){calcPack('packQty','packPrice',surgeryItems,surgeryItemData,'surgery','surgeryResult');}
+function calcSt(){calcPack('startopiaPackQty','startopiaPackPrice',startopiaItems,startopiaItemData,'startopia','startopiaResult');}
+function calcF(){calcPack('fishingPackQty','fishingPackPrice',fishingItems,fishingItemData,'fishing','fishingResult');}
+function calcCrime(){const pq=parseFloat(document.getElementById('crimePackQty')?.value)||1;const pp=parseFloat(document.getElementById('crimePackPrice')?.value)||0;const tm=pq*pp;let cp=0,pd='';if(crimeMode==='perWl'){const iw=parseFloat(document.getElementById('crimeItemPerWl')?.value)||1;cp=1/iw;pd=`${iw} card/WL`;}else{cp=parseFloat(document.getElementById('crimeWlPerItem')?.value)||0;pd=`${cp.toFixed(2)} WL/card`;}const tc=pq*5,tj=tc*cp,profit=tj-tm,roi=tm>0?(profit/tm*100):0;const rd=document.getElementById('crimeResult');if(rd)rd.innerHTML=`<strong>CRIME WAVE</strong><br>Pack: ${pq}<br>Harga: ${pp.toFixed(2)} WL<br>Kartu: ${tc}<br>Modal: ${tm.toFixed(2)} WL<br><strong>Jual: ${tj.toFixed(2)} WL</strong><br>Profit: ${profit.toFixed(2)} WL | ROI: ${roi.toFixed(1)}%`;}
+
+function setupCrimeMode(){const t=document.getElementById('crimeModeToggle');if(!t)return;t.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{crimeMode=b.getAttribute('data-mode');t.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode'));b.classList.add('active-price-mode');document.getElementById('crimePerWlGroup').style.display=crimeMode==='perWl'?'block':'none';document.getElementById('crimePerItemGroup').style.display=crimeMode==='perItem'?'block':'none';calcCrime();}));}
+
+function populateAutoclave(){const s=document.getElementById('autoclaveToolSelect');if(!s)return;s.innerHTML='<option value="">-- Select --</option>';autoclaveTools.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t.name;s.appendChild(o);});}
+function toDLWL(w){const dl=Math.floor(w/100),rw=Math.floor(w%100);return`${dl} DL (${dl} DL, ${rw} WL)`;}
+
+function calcAutoclave(){const a=parseInt(document.getElementById('autoclaveAmount')?.value)||0;const si=document.getElementById('autoclaveToolSelect')?.value;const tr=parseFloat(document.getElementById('toolRate')?.value)||1;const sp=parseFloat(document.getElementById('stitchesPrice200')?.value)||0;if(si===""||si===undefined){document.getElementById('autoclaveResult').innerHTML='Pilih tool!';return;}const sIdx=parseInt(si),st=autoclaveTools[sIdx],cy=Math.floor(a/20),ts=cy,otc=cy;const wds=a/tr,spi=sp/200,wfs=ts*spi,bet=wfs>wds?'stitches':'direct';const rd=document.getElementById('autoclaveResult');if(rd){let h=`<div class="result-grid"><div class="result-card"><div class="label">Stitches</div><div class="value">${ts.toLocaleString()}</div></div><div class="result-card"><div class="label">WL Direct</div><div class="value">${wds.toFixed(2)} WL</div></div><div class="result-card"><div class="label">WL Stitches</div><div class="value">${wfs.toFixed(2)} WL</div></div><div class="result-card" style="background:${bet==='stitches'?'#1a3a2a':'#3a2a1a'};"><div class="label">Better</div><div class="value" style="color:${bet==='stitches'?'#6ee7b7':'#e7b76e'};">Stitches</div></div></div><hr><div style="display:flex;gap:12px;flex-wrap:wrap;"><i class="fas fa-cut" style="color:#6ee7b7;"></i><strong>Stitches</strong><span class="badge">${ts.toLocaleString()}</span></div><div style="margin-top:8px;display:flex;gap:12px;"><i class="${st.icon}"></i><strong>${st.name}</strong><span class="badge" style="background:#3a2a1a;">${a.toLocaleString()}</span></div><div class="result-items-grid">`;autoclaveTools.forEach(t=>{if(t.name===st.name)return;h+=`<div class="result-item-mini"><i class="${t.icon}"></i><br>${t.name.replace('Surgical ','')}<div class="count">${otc.toLocaleString()}</div></div>`;});h+='</div>';rd.innerHTML=h;}}
+
+function setupVendingModes(){const bt=document.getElementById('buyModeToggle'),st=document.getElementById('sellModeToggle');if(bt)bt.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{buyMode=b.getAttribute('data-mode');bt.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode'));b.classList.add('active-price-mode');document.getElementById('buyPerWlGroup').style.display=buyMode==='perWl'?'block':'none';document.getElementById('buyPerItemGroup').style.display=buyMode==='perItem'?'block':'none';calcVending();}));if(st)st.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{sellMode=b.getAttribute('data-mode');st.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode'));b.classList.add('active-price-mode');document.getElementById('sellPerWlGroup').style.display=sellMode==='perWl'?'block':'none';document.getElementById('sellPerItemGroup').style.display=sellMode==='perItem'?'block':'none';calcVending();}));}
+function calcVending(){const q=parseFloat(document.getElementById('vendingQty')?.value)||0;let bp,sp,bd,sd;if(buyMode==='perWl'){const iw=parseFloat(document.getElementById('buyItemPerWl')?.value)||1;bp=1/iw;bd=`${iw}/WL`;}else{bp=parseFloat(document.getElementById('buyWlPerItem')?.value)||0;bd=`${bp.toFixed(2)} WL`;}if(sellMode==='perWl'){const iw=parseFloat(document.getElementById('sellItemPerWl')?.value)||1;sp=1/iw;sd=`${iw}/WL`;}else{sp=parseFloat(document.getElementById('sellWlPerItem')?.value)||0;sd=`${sp.toFixed(2)} WL`;}const tb=bp*q,ts2=sp*q,profit=ts2-tb,roi=tb>0?(profit/tb*100):0;const rd=document.getElementById('vendingResult');if(rd)rd.innerHTML=`<strong>HASIL</strong><br>Beli: ${bd}<br>Jual: ${sd}<br>Qty: ${q}<br>Modal: ${tb.toFixed(2)} WL<br><strong>Jual: ${ts2.toFixed(2)} WL</strong><br>Profit: ${profit.toFixed(2)} WL | ROI: ${roi.toFixed(1)}%`;}
+
+// ==================== NAVIGATION ====================
+const pages=['dashboard','vending','surgery','autoclave','startopia','fishing','crime','surgerysim','startopiasim','crimesim','worldplanner','setplanner','level','role'];
+
+function showPage(pid){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const t=document.getElementById(`page-${pid}`);if(t)t.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{n.classList.remove('active');if(n.getAttribute('data-page')===pid)n.classList.add('active');});
+  localStorage.setItem('currentPage',pid);
+  if(pid==='surgery'){renderSurgeryGrid();calcS();}
+  if(pid==='autoclave')populateAutoclave();
+  if(pid==='startopia'){renderStartopiaGrid();calcSt();}
+  if(pid==='fishing'){renderFishingGrid();calcF();}
+  if(pid==='crime')calcCrime();
+  if(pid==='level')calculateLevel();
+  if(pid==='role'){generateRoleTable();calculateRoleQuest();}
+  const sb=document.getElementById('sidebar');if(window.innerWidth<=768&&sb.classList.contains('open'))sb.classList.remove('open');
+}
+
+function renderSurgeryGrid(){renderGrid('itemsGrid',surgeryItems,surgeryItemData,'surgery',calcS);}
+function renderStartopiaGrid(){renderGrid('startopiaItemsGrid',startopiaItems,startopiaItemData,'startopia',calcSt);}
+function renderFishingGrid(){renderGrid('fishingItemsGrid',fishingItems,fishingItemData,'fishing',calcF);}
+
+document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.getAttribute('data-page'))));
+const mt=document.getElementById('menuToggle'),sb=document.getElementById('sidebar');
+if(mt)mt.addEventListener('click',e=>{e.stopPropagation();sb.classList.toggle('open');});
+document.addEventListener('click',e=>{if(window.innerWidth<=768&&sb.classList.contains('open')){if(!sb.contains(e.target)&&e.target!==mt)sb.classList.remove('open');}});
+
+// Event Listeners
+document.getElementById('packQty')?.addEventListener('input',calcS);
+document.getElementById('packPrice')?.addEventListener('input',calcS);
+document.getElementById('calcSurgeryBtn')?.addEventListener('click',calcS);
+document.getElementById('calcVendingBtn')?.addEventListener('click',calcVending);
+document.getElementById('vendingQty')?.addEventListener('input',calcVending);
+document.getElementById('buyItemPerWl')?.addEventListener('input',calcVending);
+document.getElementById('buyWlPerItem')?.addEventListener('input',calcVending);
+document.getElementById('sellItemPerWl')?.addEventListener('input',calcVending);
+document.getElementById('sellWlPerItem')?.addEventListener('input',calcVending);
+document.getElementById('calcAutoclaveBtn')?.addEventListener('click',calcAutoclave);
+document.getElementById('autoclaveAmount')?.addEventListener('input',calcAutoclave);
+document.getElementById('autoclaveToolSelect')?.addEventListener('change',calcAutoclave);
+document.getElementById('toolRate')?.addEventListener('input',calcAutoclave);
+document.getElementById('stitchesPrice200')?.addEventListener('input',calcAutoclave);
+document.getElementById('startopiaPackQty')?.addEventListener('input',calcSt);
+document.getElementById('startopiaPackPrice')?.addEventListener('input',calcSt);
+document.getElementById('calcStartopiaBtn')?.addEventListener('click',calcSt);
+document.getElementById('fishingPackQty')?.addEventListener('input',calcF);
+document.getElementById('fishingPackPrice')?.addEventListener('input',calcF);
+document.getElementById('calcFishingBtn')?.addEventListener('click',calcF);
+document.getElementById('crimePackQty')?.addEventListener('input',calcCrime);
+document.getElementById('crimePackPrice')?.addEventListener('input',calcCrime);
+document.getElementById('calcCrimeBtn')?.addEventListener('click',calcCrime);
+document.getElementById('crimeItemPerWl')?.addEventListener('input',calcCrime);
+document.getElementById('crimeWlPerItem')?.addEventListener('input',calcCrime);
+document.getElementById('currentLevel')?.addEventListener('input',calculateLevel);
+document.getElementById('targetLevel')?.addEventListener('input',calculateLevel);
+document.getElementById('currentExp')?.addEventListener('input',calculateLevel);
+document.getElementById('calcLevelBtn')?.addEventListener('click',calculateLevel);
+document.getElementById('currentRoleLevel')?.addEventListener('input',calculateRoleQuest);
+document.getElementById('currentRolePoints')?.addEventListener('input',calculateRoleQuest);
+document.getElementById('targetRoleLevel')?.addEventListener('input',calculateRoleQuest);
+document.getElementById('calcRoleBtn')?.addEventListener('click',calculateRoleQuest);
+document.getElementById('roleType')?.addEventListener('change',()=>{generateRoleTable();calculateRoleQuest();});
+document.getElementById('bonusSet')?.addEventListener('change',calculateRoleQuest);
+document.getElementById('capeType')?.addEventListener('change',calculateRoleQuest);
+
+// Init
+initData(surgeryItemData,surgeryItems);
+initData(startopiaItemData,startopiaItems);
+initData(fishingItemData,fishingItems);
+setupVendingModes();
+setupCrimeMode();
+renderSurgeryGrid();
+renderStartopiaGrid();
+renderFishingGrid();
+populateAutoclave();
+generateExpTable();
+generateRoleTable();
+
+const lp=localStorage.getItem('currentPage');
+if(lp&&pages.includes(lp))showPage(lp);
+else showPage('dashboard');
 })();
 </script>
 </body>
