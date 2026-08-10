@@ -7,236 +7,308 @@
   <title>GrowTooLS · GT Tools | Growtopia Profit Calculator</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
+    :root {
+      --primary-color: #6ee7b7;
+      --primary-dark: #3b9e6d;
+      --primary-bg: #2a6e4f;
+      --sidebar-bg: #0a0c10;
+      --card-bg: #12161c;
+      --border-color: #232a30;
+      --text-color: #e8edf5;
+      --text-secondary: #7a8c9a;
+      --hover-bg: #1a1f2a;
+      --active-bg: #1e2a2e;
+      --shadow: 0 8px 32px rgba(0,0,0,0.4);
+      --radius: 16px;
+      --radius-lg: 24px;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { background: #0d0f12; color: #e8edf5; }
+    body { background: #0d0f12; color: var(--text-color); }
     .app-container { display: flex; min-height: 100vh; position: relative; }
     
-    .sidebar { width: 280px; background: #0a0c10; border-right: 1px solid #1e2a2e; padding: 24px 16px; position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 30; transition: transform 0.3s ease; }
+    /* ===== SIDEBAR ===== */
+    .sidebar { width: 280px; background: var(--sidebar-bg); border-right: 1px solid var(--border-color); padding: 24px 16px; position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 30; transition: transform 0.3s ease; scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
     .logo { margin-bottom: 32px; padding: 0 12px; display: flex; align-items: center; gap: 12px; }
     .logo-img { width: 48px; height: 48px; image-rendering: pixelated; border-radius: 8px; }
-    .logo-text h1 { font-size: 1.3rem; font-weight: 800; background: linear-gradient(135deg, #6ee7b7, #3b9e6d); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.2; }
+    .logo-text h1 { font-size: 1.3rem; font-weight: 800; background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.2; }
     .logo-text p { font-size: 0.65rem; color: #6b7c85; margin-top: 2px; }
     .nav-section { margin-bottom: 24px; }
-    .nav-title { font-size: 0.7rem; text-transform: uppercase; color: #5a6e7a; letter-spacing: 1px; padding: 8px 12px; margin-bottom: 8px; }
-    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: #b4c2ce; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
-    .nav-item:hover { background: #1a1f2a; color: #6ee7b7; }
-    .nav-item.active { background: #1e2a2e; color: #6ee7b7; }
-    .nav-icon { width: 28px; font-size: 1.1rem; }
-    .credit { font-size: 0.7rem; text-align: right; margin-top: 8px; color: #4a6b5c; }
+    .nav-title { font-size: 0.65rem; text-transform: uppercase; color: #5a6e7a; letter-spacing: 1.5px; padding: 8px 12px; margin-bottom: 6px; font-weight: 600; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: #b4c2ce; cursor: pointer; transition: all 0.2s; font-size: 0.85rem; }
+    .nav-item:hover { background: var(--hover-bg); color: var(--primary-color); transform: translateX(4px); }
+    .nav-item.active { background: var(--active-bg); color: var(--primary-color); box-shadow: inset 3px 0 0 var(--primary-color); }
+    .nav-icon { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
+    .credit { font-size: 0.65rem; text-align: right; margin-top: 8px; color: #4a6b5c; padding: 12px; border-top: 1px solid var(--border-color); }
     
-    .main-content { flex: 1; margin-left: 280px; padding: 28px 36px; width: 100%; transition: margin-left 0.3s ease; }
-    .page-header { margin-bottom: 28px; }
-    .page-header h2 { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #fff, #a0c0b0); -webkit-background-clip: text; background-clip: text; color: transparent; display: flex; align-items: center; flex-wrap: wrap; }
-    .page-header h2 i { background: none; color: #6ee7b7; margin-right: 10px; }
-    .page-header p { color: #7a8c9a; margin-top: 8px; }
+    /* ===== MAIN CONTENT ===== */
+    .main-content { flex: 1; margin-left: 280px; padding: 28px 36px; width: 100%; transition: margin-left 0.3s ease; background: radial-gradient(ellipse at top left, #12161c, #0d0f12); }
+    .page-header { margin-bottom: 32px; }
+    .page-header h2 { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #fff, #a0c0b0); -webkit-background-clip: text; background-clip: text; color: transparent; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .page-header h2 .header-icon { width: 40px; height: 40px; object-fit: contain; }
+    .page-header h2 i { background: none; color: var(--primary-color); margin-right: 10px; }
+    .page-header p { color: var(--text-secondary); margin-top: 6px; font-size: 0.9rem; }
     
-    .card { background: #12161c; border: 1px solid #232a30; border-radius: 24px; padding: 24px; margin-bottom: 24px; }
-    .card h3 { font-size: 1.2rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: #6ee7b7; }
+    /* ===== CARDS ===== */
+    .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 24px; box-shadow: var(--shadow); backdrop-filter: blur(10px); transition: all 0.3s ease; }
+    .card:hover { border-color: rgba(110, 231, 183, 0.2); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; color: var(--primary-color); font-weight: 600; }
+    .card h3 .card-icon { width: 28px; height: 28px; object-fit: contain; }
     .card h3 i { width: 28px; font-size: 1.2rem; }
+    .card h4 { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px; font-weight: 500; }
     
-    .input-group { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; align-items: center; }
-    .input-group label { font-size: 0.75rem; color: #7a8c9a; font-weight: 500; min-width: 180px; }
-    .input-group label i { margin-right: 8px; width: 20px; }
-    input, select { background: #1a1f2a; border: 1px solid #2e3a42; padding: 10px 14px; border-radius: 12px; color: #e8edf5; font-size: 0.85rem; outline: none; flex: 1; min-width: 140px; }
-    input:focus, select:focus { border-color: #3a9e6d; }
+    /* ===== INPUTS ===== */
+    .input-group { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; align-items: center; }
+    .input-group label { font-size: 0.75rem; color: var(--text-secondary); font-weight: 500; min-width: 160px; display: flex; align-items: center; gap: 8px; }
+    .input-group label .label-icon { width: 20px; height: 20px; object-fit: contain; }
+    .input-group label i { margin-right: 8px; width: 20px; color: var(--primary-color); }
+    input, select { background: var(--hover-bg); border: 1px solid var(--border-color); padding: 10px 16px; border-radius: 12px; color: var(--text-color); font-size: 0.85rem; outline: none; flex: 1; min-width: 140px; transition: all 0.3s ease; }
+    input:hover, select:hover { border-color: rgba(110, 231, 183, 0.3); }
+    input:focus, select:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.1); }
+    input[type="number"] { -moz-appearance: textfield; }
+    input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     
-    button { background: #2a6e4f; border: none; padding: 12px 24px; border-radius: 40px; color: white; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 0.85rem; }
+    /* ===== BUTTONS ===== */
+    button { background: linear-gradient(135deg, var(--primary-bg), var(--primary-dark)); border: none; padding: 12px 28px; border-radius: 40px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(42, 110, 79, 0.3); }
+    button .btn-icon { width: 20px; height: 20px; object-fit: contain; }
     button i { margin-right: 8px; }
-    button:hover { background: #3a9e6d; transform: scale(0.98); }
+    button:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(42, 110, 79, 0.4); }
+    button:active { transform: scale(0.97); }
     
-    .result-area { background: #0d1117; border-radius: 16px; padding: 18px 22px; margin-top: 20px; font-size: 0.9rem; color: #b4e0c8; border-left: 3px solid #3a9e6d; }
-    .result-area i { margin-right: 6px; }
+    /* ===== RESULT AREA ===== */
+    .result-area { background: rgba(13, 17, 23, 0.85); border-radius: var(--radius); padding: 20px 24px; margin-top: 20px; color: #b4e0c8; border-left: 3px solid var(--primary-color); backdrop-filter: blur(5px); }
+    .result-area .result-icon { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; margin-right: 8px; }
+    .result-area i { margin-right: 6px; color: var(--primary-color); }
+    .result-area .result-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+    .result-area .result-row .r-icon { width: 24px; height: 24px; object-fit: contain; }
+    .result-area .result-grid-custom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .result-area .result-item-custom { background: var(--hover-bg); border-radius: 10px; padding: 12px; text-align: center; border: 1px solid var(--border-color); }
+    .result-area .result-item-custom .r-icon-big { width: 36px; height: 36px; object-fit: contain; display: block; margin: 0 auto 6px; }
+    .result-area .result-item-custom .r-label { font-size: 0.65rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.3px; }
+    .result-area .result-item-custom .r-value { font-size: 1.1rem; font-weight: 700; color: var(--primary-color); }
+    .result-area .result-divider { border-color: var(--border-color); margin: 12px 0; opacity: 0.3; }
+    .result-area .result-highlight { color: var(--primary-color); font-weight: 600; }
     
+    /* ===== ITEMS GRID ===== */
     .items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 20px 0; }
-    .item-row { background: #0d1117; border-radius: 16px; padding: 14px 16px; }
-    .item-name { font-weight: 600; color: #6ee7b7; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .item-name i { width: 24px; }
+    .item-row { background: rgba(13, 17, 23, 0.6); border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--border-color); transition: all 0.3s ease; }
+    .item-row:hover { border-color: rgba(110, 231, 183, 0.2); transform: translateY(-2px); }
+    .item-name { font-weight: 600; color: var(--primary-color); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; }
+    .item-name .item-icon { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; background: rgba(13, 17, 23, 0.5); padding: 2px; }
+    .item-name i { width: 24px; font-size: 1.1rem; }
     
-    .badge { background: #2a6e4f; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; color: white; }
-    .badge-random { background: #8b5cf6; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; color: white; }
+    .badge { background: var(--primary-bg); padding: 2px 12px; border-radius: 20px; font-size: 0.65rem; color: white; font-weight: 500; }
+    .badge-random { background: #8b5cf6; padding: 2px 12px; border-radius: 20px; font-size: 0.65rem; color: white; font-weight: 500; }
     
+    /* ===== TOGGLE SWITCH ===== */
+    .toggle-group { display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+    .toggle-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.8rem; color: var(--text-secondary); }
+    .toggle-label input[type="checkbox"] { appearance: none; width: 38px; height: 22px; background: var(--hover-bg); border-radius: 12px; border: 1px solid var(--border-color); position: relative; cursor: pointer; transition: 0.3s; flex-shrink: 0; }
+    .toggle-label input[type="checkbox"]:checked { background: var(--primary-bg); border-color: var(--primary-color); }
+    .toggle-label input[type="checkbox"]::before { content: ''; position: absolute; width: 16px; height: 16px; background: white; border-radius: 50%; top: 2px; left: 2px; transition: 0.3s; }
+    .toggle-label input[type="checkbox"]:checked::before { left: 18px; }
+    .toggle-label .toggle-text { font-weight: 500; min-width: 45px; }
+    .toggle-label .toggle-text.on { color: var(--primary-color); display: none; }
+    .toggle-label .toggle-text.off { color: #ff6b6b; }
+    .toggle-label input[type="checkbox"]:checked ~ .toggle-text.on { display: inline; }
+    .toggle-label input[type="checkbox"]:checked ~ .toggle-text.off { display: none; }
+    .toggle-label input[type="checkbox"]:not(:checked) ~ .toggle-text.on { display: none; }
+    .toggle-label input[type="checkbox"]:not(:checked) ~ .toggle-text.off { display: inline; }
+    
+    /* ===== PRICE MODE ===== */
     .price-mode-toggle { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
-    .price-mode-btn { background: #1a1f2a; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; cursor: pointer; transition: 0.2s; }
-    .price-mode-btn.active-price-mode { background: #2a6e4f; color: white; }
+    .price-mode-btn { background: var(--hover-bg); padding: 5px 14px; border-radius: 20px; font-size: 0.7rem; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px; border: 1px solid transparent; }
+    .price-mode-btn .pm-icon { width: 16px; height: 16px; object-fit: contain; }
+    .price-mode-btn:hover { border-color: var(--border-color); }
+    .price-mode-btn.active-price-mode { background: var(--primary-bg); color: white; border-color: var(--primary-color); box-shadow: 0 2px 12px rgba(42, 110, 79, 0.3); }
     .price-input-group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
     .price-input-group input { width: 100px; min-width: 80px; }
     
-    hr { border-color: #232a30; margin: 20px 0; }
-    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #232a30; text-align: center; font-size: 0.75rem; color: #5a6e7a; }
+    hr { border-color: var(--border-color); margin: 20px 0; opacity: 0.5; }
+    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border-color); text-align: center; font-size: 0.75rem; color: #5a6e7a; }
     .info-note { font-size: 0.7rem; color: #5a8f7a; margin-top: 8px; }
     .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .highlight { color: #6ee7b7; font-weight: bold; }
+    .highlight { color: var(--primary-color); font-weight: bold; }
     
     .page { display: none; }
-    .page.active { display: block; }
+    .page.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     
-    /* HAMBURGER MENU - Posisi fixed di kanan atas */
-.menu-toggle {
-  display: none;
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 100;
-  background: #12161c;
-  border: 1px solid #2e3a42;
-  color: #6ee7b7;
-  font-size: 1.4rem;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.menu-toggle:hover {
-  background: #1a1f2a;
-  border-color: #3a9e6d;
-}
-
-.menu-toggle.active {
-  background: #2a6e4f;
-  border-color: #2a6e4f;
-}
+    /* ===== MENU TOGGLE ===== */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--primary-color);
+      font-size: 1.4rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+    .menu-toggle:hover { background: var(--hover-bg); border-color: var(--primary-dark); }
+    .menu-toggle.active { background: var(--primary-bg); border-color: var(--primary-bg); }
+    
+    /* ===== RESULT GRID ===== */
     .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
-    .result-card { background: #1a1f2a; border-radius: 12px; padding: 16px; text-align: center; }
-    .result-card .value { font-size: 1.1rem; font-weight: 700; color: #6ee7b7; margin-top: 4px; }
-    .result-card .label { font-size: 0.7rem; color: #7a8c9a; }
+    .result-card { background: var(--hover-bg); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--border-color); transition: all 0.3s ease; }
+    .result-card:hover { border-color: rgba(110, 231, 183, 0.2); }
+    .result-card .value { font-size: 1.2rem; font-weight: 700; color: var(--primary-color); margin-top: 4px; }
+    .result-card .label { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
     
     .result-items-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
-    .result-item-mini { background: #1a1f2a; border-radius: 10px; padding: 8px; text-align: center; font-size: 0.7rem; }
-    .result-item-mini .count { font-size: 1rem; font-weight: 700; color: #6ee7b7; }
+    .result-item-mini { background: var(--hover-bg); border-radius: 10px; padding: 10px 8px; text-align: center; font-size: 0.7rem; border: 1px solid var(--border-color); transition: all 0.3s ease; }
+    .result-item-mini:hover { border-color: rgba(110, 231, 183, 0.2); }
+    .result-item-mini .count { font-size: 1rem; font-weight: 700; color: var(--primary-color); }
     
-    .level-progress-bar { background: #1a1f2a; border-radius: 12px; height: 14px; margin: 12px 0; overflow: hidden; }
-    .level-progress-fill { background: linear-gradient(90deg, #2a6e4f, #6ee7b7); height: 100%; border-radius: 12px; transition: width 0.5s ease; }
+    /* ===== PROGRESS BAR ===== */
+    .level-progress-bar { background: var(--hover-bg); border-radius: 12px; height: 14px; margin: 12px 0; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.3); }
+    .level-progress-fill { background: linear-gradient(90deg, var(--primary-bg), var(--primary-color)); height: 100%; border-radius: 12px; transition: width 0.8s ease; }
     
-    .role-table-wrapper { max-height: 400px; overflow-y: auto; margin-top: 16px; border-radius: 12px; border: 1px solid #232a30; }
-    .role-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
-    .role-table th { background: #1a1f2a; padding: 10px; text-align: center; color: #6ee7b7; position: sticky; top: 0; font-size: 0.7rem; }
-    .role-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #1a1f2a; }
-    .role-table tr:hover td { background: #1a1f2a; }
-    .role-table .current-row td { background: #1a3a2a; color: #6ee7b7; font-weight: 600; }
-    .role-table .target-row td { background: #2a1a3a; color: #c4b5fd; font-weight: 600; }
+    /* ===== TABLES ===== */
+    .role-table-wrapper, .exp-table-wrapper { max-height: 400px; overflow-y: auto; margin-top: 16px; border-radius: var(--radius); border: 1px solid var(--border-color); scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }
+    .role-table-wrapper::-webkit-scrollbar, .exp-table-wrapper::-webkit-scrollbar { width: 4px; }
+    .role-table-wrapper::-webkit-scrollbar-thumb, .exp-table-wrapper::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    .role-table, .exp-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .role-table th, .exp-table th { background: var(--hover-bg); padding: 12px 16px; text-align: center; color: var(--primary-color); position: sticky; top: 0; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid var(--border-color); }
+    .role-table td, .exp-table td { padding: 10px 16px; text-align: center; border-bottom: 1px solid var(--border-color); }
+    .role-table tr:hover td, .exp-table tr:hover td { background: rgba(26, 31, 42, 0.5); }
+    .role-table .current-row td, .exp-table .current-row td { background: rgba(42, 110, 79, 0.2); color: var(--primary-color); font-weight: 600; }
+    .role-table .target-row td, .exp-table .target-row td { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; font-weight: 600; }
     
-    .exp-table-wrapper { max-height: 400px; overflow-y: auto; margin-top: 16px; border-radius: 12px; border: 1px solid #232a30; }
-    .exp-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
-    .exp-table th { background: #1a1f2a; padding: 10px; text-align: center; color: #6ee7b7; position: sticky; top: 0; font-size: 0.7rem; }
-    .exp-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #1a1f2a; }
-    .exp-table tr:hover td { background: #1a1f2a; }
-    .exp-table .current-row td { background: #1a3a2a; color: #6ee7b7; font-weight: 600; }
-    .exp-table .target-row td { background: #2a1a3a; color: #c4b5fd; font-weight: 600; }
+    /* ===== DASHBOARD ===== */
+    .dashboard-video-container { position: relative; width: 100%; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 28px; border: 1px solid var(--border-color); background: #000; box-shadow: var(--shadow); }
+    .dashboard-video-container video { width: 100%; display: block; border-radius: var(--radius-lg); }
+    .dashboard-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.85) 60%); padding: 40px 28px 28px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    .dashboard-overlay h2 { font-size: 1.5rem; color: var(--primary-color); margin-bottom: 4px; display: flex; align-items: center; gap: 12px; }
+    .dashboard-overlay p { font-size: 0.85rem; color: #b4c2ce; }
     
-    .dashboard-video-container { position: relative; width: 100%; border-radius: 24px; overflow: hidden; margin-bottom: 24px; border: 1px solid #232a30; background: #000; }
-    .dashboard-video-container video { width: 100%; display: block; border-radius: 24px; }
-    .dashboard-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.9)); padding: 40px 24px 24px; border-radius: 0 0 24px 24px; }
-    .dashboard-overlay h2 { font-size: 1.4rem; color: #6ee7b7; margin-bottom: 4px; }
-    .dashboard-overlay p { font-size: 0.8rem; color: #b4c2ce; }
-    .dashboard-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-    .dashboard-stat-card { background: #12161c; border: 1px solid #232a30; border-radius: 16px; padding: 20px; text-align: center; transition: 0.2s; cursor: pointer; }
-    .dashboard-stat-card:hover { border-color: #3a9e6d; transform: translateY(-2px); }
-    .dashboard-stat-card i { font-size: 1.5rem; color: #6ee7b7; margin-bottom: 8px; }
-    .dashboard-stat-card .stat-value { font-size: 1.3rem; font-weight: 700; color: white; }
-    .dashboard-stat-card .stat-label { font-size: 0.7rem; color: #7a8c9a; }
+    .dashboard-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .dashboard-stat-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 24px 20px; text-align: center; transition: all 0.3s ease; cursor: pointer; box-shadow: var(--shadow); }
+    .dashboard-stat-card:hover { border-color: var(--primary-color); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+    .dashboard-stat-card .stat-icon { width: 36px; height: 36px; object-fit: contain; margin-bottom: 10px; }
+    .dashboard-stat-card .stat-value { font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 2px; }
+    .dashboard-stat-card .stat-label { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+    
     .dashboard-featured { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .dashboard-feature-card { background: #12161c; border: 1px solid #232a30; border-radius: 16px; padding: 20px; cursor: pointer; transition: 0.2s; }
-    .dashboard-feature-card:hover { border-color: #3a9e6d; transform: translateY(-2px); }
-    .dashboard-feature-card h4 { color: #6ee7b7; margin-bottom: 6px; }
-    .dashboard-feature-card p { font-size: 0.75rem; color: #7a8c9a; }
+    .dashboard-feature-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 20px 24px; cursor: pointer; transition: all 0.3s ease; box-shadow: var(--shadow); }
+    .dashboard-feature-card:hover { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+    .dashboard-feature-card .feature-icon { width: 24px; height: 24px; object-fit: contain; margin-right: 8px; }
+    .dashboard-feature-card h4 { color: var(--primary-color); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+    .dashboard-feature-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
 
-    .menu-toggle:hover {
-      transform: scale(0.96);
+    /* ===== CUSTOMIZE ===== */
+    .customize-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--primary-bg), var(--primary-dark));
+      border: none;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    .customize-toggle:hover { transform: scale(1.1) rotate(30deg); box-shadow: 0 8px 30px rgba(42, 110, 79, 0.4); }
     
-    /* Halaman aktif transisi */
+    .customize-panel {
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+      z-index: 50;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 24px;
+      width: 280px;
+      max-height: 70vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      display: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(20px);
+    }
+    .customize-panel.open { display: block; animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .customize-panel::-webkit-scrollbar { width: 4px; }
+    .customize-panel::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    
+    .customize-panel h3 { color: var(--primary-color); margin-bottom: 18px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .customize-panel .color-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .customize-panel .color-row label { font-size: 0.7rem; color: var(--text-secondary); min-width: 80px; font-weight: 500; }
+    .customize-panel .color-row input[type="color"] { width: 40px; height: 40px; border: 2px solid var(--border-color); border-radius: 10px; padding: 2px; cursor: pointer; background: transparent; transition: all 0.3s ease; }
+    .customize-panel .color-row input[type="color"]:hover { border-color: var(--primary-color); }
+    .customize-panel .color-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .customize-panel .color-row input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+    .customize-panel .btn-reset { background: rgba(58, 42, 42, 0.8); color: #ff6b6b; width: 100%; justify-content: center; margin-top: 8px; box-shadow: none; }
+    .customize-panel .btn-reset:hover { background: rgba(90, 42, 42, 0.8); transform: translateY(-2px); }
+    
+    .menu-toggle:hover { transform: scale(0.96); }
     .page { display: none; }
     .page.active { display: block; }
     
-    /* Responsivitas Mobile dengan penyesuaian khusus untuk hamburger */
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 1024px) {
       .sidebar { width: 260px; }
       .main-content { margin-left: 260px; padding: 24px 20px; }
       .dashboard-stats { grid-template-columns: repeat(2, 1fr); }
+      .result-area .result-grid-custom { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 768px) {
-  .menu-toggle {
-    display: flex;
-    top: 12px;
-    right: 12px;
-  }
-      /* Sidebar tetap dari kiri, namun tombol tidak tertutup karena berada di kanan */
-      .sidebar {
-        transform: translateX(-100%);
-        width: 280px;
-        z-index: 40;
-      }
-      .sidebar.open {
-        transform: translateX(0);
-        box-shadow: 6px 0 25px rgba(0,0,0,0.6);
-      }
-      .main-content {
-        margin-left: 0;
-        padding: 20px 16px;
-        padding-top: 70px;  /* memberi ruang di atas agar konten tidak tertutup tombol (tombol ada di kanan atas) */
-      }
-      /* pastikan judul halaman tidak geser ke kanan dan tetap rapi */
-      .page-header h2 {
-        font-size: 1.4rem;
-        padding-right: 48px; /* memberi ruang untuk tombol di kanan */
-        word-break: break-word;
-      }
-      .two-columns {
-        grid-template-columns: 1fr;
-      }
-      .items-grid {
-        grid-template-columns: 1fr;
-      }
-      .input-group {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .input-group label {
-        min-width: auto;
-        margin-bottom: 4px;
-      }
-      input, select {
-        width: 100%;
-        min-width: auto;
-      }
-      button {
-        width: 100%;
-        justify-content: center;
-      }
-      .dashboard-stats {
-        grid-template-columns: 1fr 1fr;
-      }
-      .dashboard-featured {
-        grid-template-columns: 1fr;
-      }
-      .result-grid {
-        grid-template-columns: 1fr;
-      }
-      .result-items-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .price-mode-toggle {
-        flex-wrap: wrap;
-      }
+      .menu-toggle { display: flex; top: 12px; right: 12px; }
+      .sidebar { transform: translateX(-100%); width: 280px; z-index: 40; }
+      .sidebar.open { transform: translateX(0); box-shadow: 6px 0 25px rgba(0,0,0,0.6); }
+      .main-content { margin-left: 0; padding: 16px; padding-top: 70px; background: radial-gradient(ellipse at top center, #12161c, #0d0f12); }
+      .page-header h2 { font-size: 1.3rem; padding-right: 48px; word-break: break-word; }
+      .two-columns { grid-template-columns: 1fr; }
+      .items-grid { grid-template-columns: 1fr; }
+      .input-group { flex-direction: column; align-items: flex-start; }
+      .input-group label { min-width: auto; margin-bottom: 4px; }
+      input, select { width: 100%; min-width: auto; }
+      button { width: 100%; justify-content: center; }
+      .dashboard-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .dashboard-featured { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: 1fr; }
+      .result-items-grid { grid-template-columns: repeat(3, 1fr); }
+      .price-mode-toggle { flex-wrap: wrap; }
+      .customize-panel { width: 240px; right: 12px; bottom: 80px; }
+      .card { padding: 18px; }
+      .result-area .result-grid-custom { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 480px) {
-      .card { padding: 16px; }
+      .card { padding: 14px; }
       .price-mode-toggle { flex-direction: column; }
       .dashboard-stats { grid-template-columns: 1fr; }
+      .page-header h2 { font-size: 1.1rem; }
+      .result-items-grid { grid-template-columns: repeat(2, 1fr); }
+      .result-area .result-grid-custom { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 <div class="app-container">
   <div class="menu-toggle" id="menuToggle" aria-label="Menu">
-  <i class="fas fa-bars"></i>
-</div>
+    <i class="fas fa-bars"></i>
+  </div>
 
+  <!-- ===== SIDEBAR ===== -->
   <div class="sidebar" id="sidebar">
     <div class="logo">
       <img src="salesman.png" alt="Salesman" class="logo-img" onerror="this.style.display='none'">
@@ -244,36 +316,37 @@
     </div>
     <div class="nav-section">
       <div class="nav-title">GROWTOPIA</div>
-      <div class="nav-item" data-page="dashboard"><i class="fas fa-tachometer-alt nav-icon"></i> Dashboard</div>
+      <div class="nav-item" data-page="dashboard"><img src="dash.webp" alt="Dashboard" class="nav-icon" onerror="this.style.display='none'"><span>Dashboard</span></div>
     </div>
     <div class="nav-section">
       <div class="nav-title">TOOLS</div>
-      <div class="nav-item" data-page="vending"><i class="fas fa-store nav-icon"></i> Vending Calculator</div>
-      <div class="nav-item" data-page="surgery"><i class="fas fa-syringe nav-icon"></i> Master Surgeon's Tool Bag</div>
-      <div class="nav-item" data-page="autoclave"><i class="fas fa-microscope nav-icon"></i> Autoclave</div>
-      <div class="nav-item" data-page="startopia"><i class="fas fa-rocket nav-icon"></i> Galactic Goodies</div>
-      <div class="nav-item" data-page="fishing"><i class="fas fa-fish nav-icon"></i> Fishin' Pack</div>
-      <div class="nav-item" data-page="crime"><i class="fas fa-id-card nav-icon"></i> Crime Wave</div>
+      <div class="nav-item" data-page="vending"><img src="vend.png" alt="Vending" class="nav-icon" onerror="this.style.display='none'"><span>Vending Calculator</span></div>
+      <div class="nav-item" data-page="surgery"><img src="surg.webp" alt="Surgery" class="nav-icon" onerror="this.style.display='none'"><span>Master Surgeon's Tool Bag</span></div>
+      <div class="nav-item" data-page="autoclave"><img src="clave.png" alt="Autoclave" class="nav-icon" onerror="this.style.display='none'"><span>Autoclave</span></div>
+      <div class="nav-item" data-page="startopia"><img src="startopia.webp" alt="Startopia" class="nav-icon" onerror="this.style.display='none'"><span>Galactic Goodies</span></div>
+      <div class="nav-item" data-page="fishing"><img src="whale.webp" alt="Fishing" class="nav-icon" onerror="this.style.display='none'"><span>Fishin' Pack</span></div>
+      <div class="nav-item" data-page="crime"><img src="crime.webp" alt="Crime" class="nav-icon" onerror="this.style.display='none'"><span>Crime Wave</span></div>
     </div>
     <div class="nav-section">
       <div class="nav-title">SIMULATORS</div>
-      <div class="nav-item" data-page="surgerysim"><i class="fas fa-syringe nav-icon"></i> Surgery Simulator</div>
-      <div class="nav-item" data-page="startopiasim"><i class="fas fa-rocket nav-icon"></i> Startopia Simulator</div>
-      <div class="nav-item" data-page="crimesim"><i class="fas fa-id-card nav-icon"></i> Crime Simulator</div>
+      <div class="nav-item" data-page="surgerysim"><img src="surge.webp" alt="Surgery Sim" class="nav-icon" onerror="this.style.display='none'"><span>Surgery Simulator</span></div>
+      <div class="nav-item" data-page="startopiasim"><img src="ship.webp" alt="Startopia Sim" class="nav-icon" onerror="this.style.display='none'"><span>Startopia Simulator</span></div>
+      <div class="nav-item" data-page="crimesim"><img src="crime.webp" alt="Crime Sim" class="nav-icon" onerror="this.style.display='none'"><span>Crime Simulator</span></div>
     </div>
     <div class="nav-section">
       <div class="nav-title">PLANNERS</div>
-      <div class="nav-item" data-page="worldplanner"><i class="fas fa-globe nav-icon"></i> World Planner</div>
-      <div class="nav-item" data-page="setplanner"><i class="fas fa-tshirt nav-icon"></i> Set Planner</div>
+      <div class="nav-item" data-page="worldplanner"><img src="globe.webp" alt="World" class="nav-icon" onerror="this.style.display='none'"><span>World Planner</span></div>
+      <div class="nav-item" data-page="setplanner"><img src="set.png" alt="Set" class="nav-icon" onerror="this.style.display='none'"><span>Set Planner</span></div>
     </div>
     <div class="nav-section">
       <div class="nav-title">PLAYER TOOLS</div>
-      <div class="nav-item" data-page="level"><i class="fas fa-chart-line nav-icon"></i> Level</div>
-      <div class="nav-item" data-page="role"><i class="fas fa-crown nav-icon"></i> Role Quest</div>
+      <div class="nav-item" data-page="level"><img src="exp.webp" alt="Level" class="nav-icon" onerror="this.style.display='none'"><span>Level</span></div>
+      <div class="nav-item" data-page="role"><img src="roles.png" alt="Role" class="nav-icon" onerror="this.style.display='none'"><span>Role Quest</span></div>
     </div>
-    <div class="credit">Made by: Tangkad</div>
+    <div class="credit">Made by: XcnoS</div>
   </div>
 
+  <!-- ===== MAIN CONTENT ===== -->
   <div class="main-content" id="mainContent">
     <!-- DASHBOARD -->
     <div id="page-dashboard" class="page active">
@@ -282,27 +355,58 @@
           <source src="ww.mp4" type="video/mp4">
         </video>
         <div class="dashboard-overlay">
-          <h2><i class="fas fa-gamepad"></i> Welcome to GrowTooLS GT Tools</h2>
+          <h2><img src="dash.webp" alt="Dashboard" style="width:32px;height:32px;object-fit:contain;" onerror="this.style.display='none'"> Welcome to GrowTooLS GT Tools</h2>
           <p>Your ultimate Growtopia profit calculator & trading companion</p>
         </div>
       </div>
       <div class="dashboard-stats">
-        <div class="dashboard-stat-card" onclick="document.querySelector('[data-page=vending]').click()"><i class="fas fa-store"></i><div class="stat-value">Vending</div><div class="stat-label">Profit Calculator</div></div>
-        <div class="dashboard-stat-card" onclick="document.querySelector('[data-page=surgery]').click()"><i class="fas fa-syringe"></i><div class="stat-value">Surgery</div><div class="stat-label">Tool Bag Calculator</div></div>
-        <div class="dashboard-stat-card" onclick="document.querySelector('[data-page=autoclave]').click()"><i class="fas fa-microscope"></i><div class="stat-value">Autoclave</div><div class="stat-label">Trade Calculator</div></div>
-        <div class="dashboard-stat-card" onclick="document.querySelector('[data-page=role]').click()"><i class="fas fa-crown"></i><div class="stat-value">Role Quest</div><div class="stat-label">All Roles</div></div>
+        <div class="dashboard-stat-card" onclick="document.querySelector('[data-page=vending]').click()">
+          <img src="vend.png" alt="Vending" class="stat-icon" onerror="this.style.display='none'">
+          <div class="stat-value">Vending</div>
+          <div class="stat-label">Profit Calculator</div>
+        </div>
+        <div class="dashboard-stat-card" onclick="document.querySelector('[data-page=surgery]').click()">
+          <img src="surg.webp" alt="Surgery" class="stat-icon" onerror="this.style.display='none'">
+          <div class="stat-value">Surgery</div>
+          <div class="stat-label">Tool Bag Calculator</div>
+        </div>
+        <div class="dashboard-stat-card" onclick="document.querySelector('[data-page=autoclave]').click()">
+          <img src="clave.png" alt="Autoclave" class="stat-icon" onerror="this.style.display='none'">
+          <div class="stat-value">Autoclave</div>
+          <div class="stat-label">Trade Calculator</div>
+        </div>
+        <div class="dashboard-stat-card" onclick="document.querySelector('[data-page=role]').click()">
+          <img src="roles.png" alt="Role" class="stat-icon" onerror="this.style.display='none'">
+          <div class="stat-value">Role Quest</div>
+          <div class="stat-label">All Roles</div>
+        </div>
       </div>
       <div class="dashboard-featured">
-        <div class="dashboard-feature-card" onclick="document.querySelector('[data-page=vending]').click()"><h4><i class="fas fa-store"></i> Vending Calculator</h4><p>Calculate profit from buying and selling items in vending machines.</p></div>
-        <div class="dashboard-feature-card" onclick="document.querySelector('[data-page=surgery]').click()"><h4><i class="fas fa-syringe"></i> Master Surgeon's Tool Bag</h4><p>Calculate profit from opening and selling Master Surgeon's Tool Bag packs.</p></div>
-        <div class="dashboard-feature-card" onclick="document.querySelector('[data-page=surgerysim]').click()"><h4><i class="fas fa-syringe"></i> Surgery Simulator</h4><p>Simulate surgeries and calculate potential profits from tools.</p></div>
-        <div class="dashboard-feature-card" onclick="document.querySelector('[data-page=setplanner]').click()"><h4><i class="fas fa-tshirt"></i> Set Planner</h4><p>Plan your item sets and calculate total costs.</p></div>
+        <div class="dashboard-feature-card" onclick="document.querySelector('[data-page=vending]').click()">
+          <h4><img src="vend.png" alt="Vending" class="feature-icon" onerror="this.style.display='none'"> Vending Calculator</h4>
+          <p>Calculate profit from buying and selling items in vending machines.</p>
+        </div>
+        <div class="dashboard-feature-card" onclick="document.querySelector('[data-page=surgery]').click()">
+          <h4><img src="surg.webp" alt="Surgery" class="feature-icon" onerror="this.style.display='none'"> Master Surgeon's Tool Bag</h4>
+          <p>Calculate profit from opening and selling Master Surgeon's Tool Bag packs.</p>
+        </div>
+        <div class="dashboard-feature-card" onclick="document.querySelector('[data-page=surgerysim]').click()">
+          <h4><img src="surge.webp" alt="Surgery Sim" class="feature-icon" onerror="this.style.display='none'"> Surgery Simulator</h4>
+          <p>Simulate surgeries and calculate potential profits from tools.</p>
+        </div>
+        <div class="dashboard-feature-card" onclick="document.querySelector('[data-page=setplanner]').click()">
+          <h4><img src="set.png" alt="Set" class="feature-icon" onerror="this.style.display='none'"> Set Planner</h4>
+          <p>Plan your item sets and calculate total costs.</p>
+        </div>
       </div>
     </div>
 
-    <!-- ROLE QUEST CALCULATOR -->
+    <!-- ROLE QUEST -->
     <div id="page-role" class="page">
-      <div class="page-header"><h2><i class="fas fa-crown"></i> Role Quest Calculator</h2><p>Hitung quest dan bonus points untuk semua role</p></div>
+      <div class="page-header">
+        <h2><img src="roles.png" alt="Role" class="header-icon" onerror="this.style.display='none'"> Role Quest Calculator</h2>
+        <p>Hitung quest dan bonus points untuk semua role</p>
+      </div>
       <div class="card">
         <h3><i class="fas fa-calculator"></i> Kalkulator Role Quest</h3>
         <div class="two-columns" style="margin-bottom:16px;">
@@ -323,95 +427,430 @@
       <div class="card"><h3><i class="fas fa-table"></i> Tabel Role Quest</h3><div class="role-table-wrapper"><table class="role-table" id="roleTable"><thead><tr><th>Level</th><th>Points/Quest</th><th>Required Points</th><th>Base Quests</th><th>Reward</th></tr></thead><tbody id="roleTableBody"></tbody></table></div></div>
     </div>
 
-    <!-- LEVEL CALCULATOR -->
+    <!-- LEVEL -->
     <div id="page-level" class="page">
-      <div class="page-header"><h2><i class="fas fa-chart-line"></i> Level Calculator</h2><p>Hitung EXP: 50 × level²</p></div>
-      <div class="card"><h3><i class="fas fa-calculator"></i> Kalkulator EXP</h3><div class="two-columns"><div><div class="input-group"><label><i class="fas fa-level-up-alt"></i> Level:</label><input type="number" id="currentLevel" value="1" min="1" max="124"></div><div class="input-group"><label><i class="fas fa-bolt"></i> Current EXP:</label><input type="number" id="currentExp" value="0" min="0"></div></div><div><div class="input-group"><label><i class="fas fa-flag-checkered"></i> Target:</label><input type="number" id="targetLevel" value="125" min="2" max="125"></div></div></div><button id="calcLevelBtn">Hitung</button><div id="levelResult" class="result-area"></div></div>
+      <div class="page-header">
+        <h2><img src="exp.webp" alt="Level" class="header-icon" onerror="this.style.display='none'"> Level Calculator</h2>
+        <p>Hitung EXP: 50 × level²</p>
+      </div>
+      <div class="card">
+        <h3><img src="exp.webp" alt="Level" class="card-icon" onerror="this.style.display='none'"> Kalkulator EXP</h3>
+        <div class="two-columns">
+          <div>
+            <div class="input-group"><label><i class="fas fa-level-up-alt"></i> Level:</label><input type="number" id="currentLevel" value="1" min="1" max="124"></div>
+            <div class="input-group"><label><i class="fas fa-bolt"></i> Current EXP:</label><input type="number" id="currentExp" value="0" min="0"></div>
+          </div>
+          <div>
+            <div class="input-group"><label><i class="fas fa-flag-checkered"></i> Target:</label><input type="number" id="targetLevel" value="125" min="2" max="125"></div>
+          </div>
+        </div>
+        <button id="calcLevelBtn"><img src="exp.webp" alt="Level" class="btn-icon" onerror="this.style.display='none'"> Hitung</button>
+        <div id="levelResult" class="result-area"></div>
+      </div>
       <div class="card"><h3><i class="fas fa-table"></i> Tabel EXP</h3><div class="exp-table-wrapper"><table class="exp-table" id="expTable"><thead><tr><th>Level</th><th>EXP Needed</th><th>Total EXP</th></tr></thead><tbody id="expTableBody"></tbody></table></div></div>
     </div>
 
-    <!-- VENDING CALCULATOR -->
+    <!-- VENDING -->
     <div id="page-vending" class="page">
-      <div class="page-header"><h2><i class="fas fa-store"></i> Vending Calculator</h2><p>Hitung profit jual beli item</p></div>
-      <div class="card"><h3>Hitung Profit</h3><div class="input-group"><label>Jumlah:</label><input type="number" id="vendingQty" value="100"></div><div class="two-columns"><div class="card"><h4>Beli</h4><div class="price-mode-toggle" id="buyModeToggle"><span class="price-mode-btn active-price-mode" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn" data-mode="perItem">💰 WL/item</span></div><div id="buyPerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="buyItemPerWl" value="20"></div></div><div id="buyPerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="buyWlPerItem" value="0.05" step="0.01"></div></div></div><div class="card"><h4>Jual</h4><div class="price-mode-toggle" id="sellModeToggle"><span class="price-mode-btn active-price-mode" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn" data-mode="perItem">💰 WL/item</span></div><div id="sellPerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="sellItemPerWl" value="15"></div></div><div id="sellPerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="sellWlPerItem" value="0.0667" step="0.01"></div></div></div></div><button id="calcVendingBtn">Hitung</button><div id="vendingResult" class="result-area"></div></div>
+      <div class="page-header">
+        <h2><img src="vend.png" alt="Vending" class="header-icon" onerror="this.style.display='none'"> Vending Calculator</h2>
+        <p>Hitung profit jual beli item</p>
+      </div>
+      <div class="card">
+        <h3><img src="vend.png" alt="Vending" class="card-icon" onerror="this.style.display='none'"> Hitung Profit</h3>
+        <div class="input-group"><label>Jumlah:</label><input type="number" id="vendingQty" value="100"></div>
+        <div class="two-columns">
+          <div class="card"><h4>Beli</h4>
+            <div class="price-mode-toggle" id="buyModeToggle">
+              <span class="price-mode-btn active-price-mode" data-mode="perWl"><img src="box.webp" alt="Box" class="pm-icon" onerror="this.style.display='none'"> Item/WL</span>
+              <span class="price-mode-btn" data-mode="perItem"><img src="wl.png" alt="WL" class="pm-icon" onerror="this.style.display='none'"> WL/item</span>
+            </div>
+            <div id="buyPerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="buyItemPerWl" value="20"></div></div>
+            <div id="buyPerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="buyWlPerItem" value="0.05" step="0.01"></div></div>
+          </div>
+          <div class="card"><h4>Jual</h4>
+            <div class="price-mode-toggle" id="sellModeToggle">
+              <span class="price-mode-btn active-price-mode" data-mode="perWl"><img src="box.webp" alt="Box" class="pm-icon" onerror="this.style.display='none'"> Item/WL</span>
+              <span class="price-mode-btn" data-mode="perItem"><img src="wl.png" alt="WL" class="pm-icon" onerror="this.style.display='none'"> WL/item</span>
+            </div>
+            <div id="sellPerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="sellItemPerWl" value="15"></div></div>
+            <div id="sellPerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="sellWlPerItem" value="0.0667" step="0.01"></div></div>
+          </div>
+        </div>
+        <button id="calcVendingBtn"><img src="vend.png" alt="Vending" class="btn-icon" onerror="this.style.display='none'"> Hitung</button>
+        <div id="vendingResult" class="result-area"></div>
+      </div>
     </div>
 
-    <!-- MASTER SURGEON'S TOOL BAG -->
+    <!-- SURGERY -->
     <div id="page-surgery" class="page">
-      <div class="page-header"><h2><i class="fas fa-syringe"></i> Master Surgeon's Tool Bag</h2></div>
-      <div class="card"><h3>Pengaturan Pack</h3><div class="input-group"><label>Pack:</label><input type="number" id="packQty" value="1"></div><div class="input-group"><label>Harga/Pack:</label><input type="number" id="packPrice" value="50"></div></div>
+      <div class="page-header">
+        <h2><img src="surg.webp" alt="Surgery" class="header-icon" onerror="this.style.display='none'"> Master Surgeon's Tool Bag</h2>
+      </div>
+      <div class="card">
+        <h3><img src="surg.webp" alt="Surgery" class="card-icon" onerror="this.style.display='none'"> Pengaturan Pack</h3>
+        <div class="input-group"><label>Pack:</label><input type="number" id="packQty" value="1"></div>
+        <div class="input-group"><label>Harga/Pack:</label><input type="number" id="packPrice" value="50"></div>
+      </div>
       <div class="card"><h3>Isi Pack</h3><div class="items-grid" id="itemsGrid"></div></div>
-      <button id="calcSurgeryBtn">Hitung</button><div id="surgeryResult" class="result-area"></div>
+      <button id="calcSurgeryBtn"><img src="surg.webp" alt="Surgery" class="btn-icon" onerror="this.style.display='none'"> Hitung</button>
+      <div id="surgeryResult" class="result-area"></div>
     </div>
 
-    <!-- AUTOCLAVE -->
+    <!-- ===== AUTOCLAVE DENGAN PILIHAN HARGA ===== -->
     <div id="page-autoclave" class="page">
-      <div class="page-header"><h2><i class="fas fa-microscope"></i> Autoclave</h2></div>
-      <div class="card"><div class="two-columns"><div><div class="input-group"><label>Amount:</label><input type="number" id="autoclaveAmount" value="20000"></div><div class="input-group"><label>Tool:</label><select id="autoclaveToolSelect"><option value="">-- Select --</option></select></div></div><div><div class="input-group"><label>Rate:</label><input type="number" id="toolRate" value="3"></div><div class="input-group"><label>Stitches (WL/200):</label><input type="number" id="stitchesPrice200" value="660"></div></div></div><button id="calcAutoclaveBtn">Calculate</button><div id="autoclaveResult" class="result-area"></div></div>
+      <div class="page-header">
+        <h2><img src="clave.png" alt="Autoclave" class="header-icon" onerror="this.style.display='none'"> Autoclave Calculator</h2>
+        <p>20 alat bedah apapun dapat ditukar menjadi 1 Surgical Stitches menggunakan Autoclave</p>
+      </div>
+
+      <div class="card">
+        <h3><img src="clave.png" alt="Autoclave" class="card-icon" onerror="this.style.display='none'"> Pengaturan Autoclave</h3>
+        <div class="two-columns">
+          <div>
+            <div class="input-group">
+              <label><i class="fas fa-boxes"></i> Jumlah Alat:</label>
+              <input type="number" id="autoclaveAmount" value="1000" min="0" step="10">
+            </div>
+            <div class="input-group">
+              <label><i class="fas fa-tools"></i> Pilih Alat:</label>
+              <select id="autoclaveToolSelect"><option value="">-- Pilih Alat --</option></select>
+            </div>
+          </div>
+          <div>
+            <div class="input-group">
+              <label><i class="fas fa-tag"></i> Harga Beli Alat:</label>
+              <div class="price-mode-toggle" id="buyPriceModeToggle">
+                <span class="price-mode-btn active-price-mode" data-mode="perWl"><img src="box.webp" alt="Box" class="pm-icon" onerror="this.style.display='none'"> Item/WL</span>
+                <span class="price-mode-btn" data-mode="perItem"><img src="wl.png" alt="WL" class="pm-icon" onerror="this.style.display='none'"> WL/item</span>
+              </div>
+            </div>
+            <div id="buyPricePerWlGroup">
+              <div class="input-group">
+                <label>Item/WL:</label>
+                <input type="number" id="buyPriceItemPerWl" value="5" min="0.01" step="0.01">
+              </div>
+            </div>
+            <div id="buyPricePerItemGroup" style="display:none;">
+              <div class="input-group">
+                <label>WL/item:</label>
+                <input type="number" id="buyPriceWlPerItem" value="0.2" min="0" step="0.01">
+              </div>
+            </div>
+            <div class="input-group">
+              <label><i class="fas fa-cut"></i> Harga Jual Stitches (per 200):</label>
+              <input type="number" id="stitchesPrice200" value="660" min="0" step="10">
+            </div>
+          </div>
+        </div>
+        <div class="input-group" style="background:rgba(42,110,79,0.1);border-radius:12px;padding:8px 12px;border:1px solid var(--border-color);margin-top:8px;">
+          <span style="font-size:0.75rem;color:var(--text-secondary);">
+            <i class="fas fa-info-circle" style="color:var(--primary-color);"></i> 
+            <strong>20</strong> alat = <strong>1</strong> Surgical Stitches
+          </span>
+        </div>
+        <button id="calcAutoclaveBtn"><img src="clave.png" alt="Hitung" class="btn-icon" onerror="this.style.display='none'"> Hitung</button>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-chart-pie"></i> Hasil Perhitungan</h3>
+        <div id="autoclaveResult" class="result-area">
+          <div class="result-grid-custom">
+            <div class="result-item-custom"><img src="stitches.webp" alt="Stitches" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Total Stitches</div><div class="r-value" id="resultTotalStitches">0</div></div>
+            <div class="result-item-custom"><img src="clave.png" alt="Tools" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Alat Digunakan</div><div class="r-value" id="resultToolsUsed">0</div></div>
+            <div class="result-item-custom"><img src="wl.png" alt="Modal" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Modal Beli</div><div class="r-value" id="resultModal">0 WL</div></div>
+            <div class="result-item-custom"><img src="wl.png" alt="Jual" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Hasil Jual Stitches</div><div class="r-value" style="color:#6ee7b7;" id="resultJual">0 WL</div></div>
+            <div class="result-item-custom"><img src="profit.webp" alt="Profit" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Profit</div><div class="r-value" id="resultProfit">0 WL</div></div>
+            <div class="result-item-custom"><img src="roi.webp" alt="ROI" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">ROI</div><div class="r-value" id="resultROI">0%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-list-ul"></i> Daftar Alat Bedah</h3>
+        <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:12px;">
+          <i class="fas fa-info-circle" style="color:var(--primary-color);"></i> 
+          Centang alat yang akan ditukar menjadi Stitches. Kosongkan centang untuk menyimpan alat tersebut.
+          <br><span style="font-size:0.7rem;color:var(--text-secondary);">(Setiap 20 alat = 1 Stitches)</span>
+        </p>
+        <div id="autoclaveToolsGrid" class="items-grid"></div>
+      </div>
     </div>
 
-    <!-- GALACTIC GOODIES -->
+    <!-- STARTOPIA -->
     <div id="page-startopia" class="page">
-      <div class="page-header"><h2><i class="fas fa-rocket"></i> Galactic Goodies</h2></div>
-      <div class="card"><div class="input-group"><label>Pack:</label><input type="number" id="startopiaPackQty" value="1"></div><div class="input-group"><label>Harga:</label><input type="number" id="startopiaPackPrice" value="200"></div></div>
+      <div class="page-header">
+        <h2><img src="startopia.webp" alt="Startopia" class="header-icon" onerror="this.style.display='none'"> Galactic Goodies</h2>
+      </div>
+      <div class="card">
+        <h3><img src="startopia.webp" alt="Startopia" class="card-icon" onerror="this.style.display='none'"> Pengaturan Pack</h3>
+        <div class="input-group"><label>Pack:</label><input type="number" id="startopiaPackQty" value="1"></div>
+        <div class="input-group"><label>Harga:</label><input type="number" id="startopiaPackPrice" value="200"></div>
+      </div>
       <div class="card"><div class="items-grid" id="startopiaItemsGrid"></div></div>
-      <button id="calcStartopiaBtn">Hitung</button><div id="startopiaResult" class="result-area"></div>
+      <button id="calcStartopiaBtn"><img src="startopia.webp" alt="Startopia" class="btn-icon" onerror="this.style.display='none'"> Hitung</button>
+      <div id="startopiaResult" class="result-area"></div>
     </div>
 
-    <!-- FISHIN' PACK -->
+    <!-- FISHING -->
     <div id="page-fishing" class="page">
-      <div class="page-header"><h2><i class="fas fa-fish"></i> Fishin' Pack</h2></div>
-      <div class="card"><div class="input-group"><label>Pack:</label><input type="number" id="fishingPackQty" value="1"></div><div class="input-group"><label>Harga:</label><input type="number" id="fishingPackPrice" value="150"></div></div>
+      <div class="page-header">
+        <h2><img src="whale.webp" alt="Fishing" class="header-icon" onerror="this.style.display='none'"> Fishin' Pack</h2>
+      </div>
+      <div class="card">
+        <h3><img src="whale.webp" alt="Fishing" class="card-icon" onerror="this.style.display='none'"> Pengaturan Pack</h3>
+        <div class="input-group"><label>Pack:</label><input type="number" id="fishingPackQty" value="1"></div>
+        <div class="input-group"><label>Harga:</label><input type="number" id="fishingPackPrice" value="150"></div>
+      </div>
       <div class="card"><div class="items-grid" id="fishingItemsGrid"></div></div>
-      <button id="calcFishingBtn">Hitung</button><div id="fishingResult" class="result-area"></div>
+      <button id="calcFishingBtn"><img src="whale.webp" alt="Fishing" class="btn-icon" onerror="this.style.display='none'"> Hitung</button>
+      <div id="fishingResult" class="result-area"></div>
     </div>
 
-    <!-- CRIME WAVE -->
+    <!-- CRIME -->
     <div id="page-crime" class="page">
-      <div class="page-header"><h2><i class="fas fa-id-card"></i> Crime Wave</h2></div>
-      <div class="card"><div class="input-group"><label>Pack:</label><input type="number" id="crimePackQty" value="1"></div><div class="input-group"><label>Harga:</label><input type="number" id="crimePackPrice" value="100"></div></div>
-      <div class="card"><h3>5 Random Cards</h3><div class="input-group"><label>Harga/Kartu:</label><div class="price-mode-toggle" id="crimeModeToggle"><span class="price-mode-btn active-price-mode" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn" data-mode="perItem">💰 WL/item</span></div></div><div id="crimePerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="crimeItemPerWl" value="10"></div></div><div id="crimePerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="crimeWlPerItem" value="0.1" step="0.01"></div></div></div>
-      <button id="calcCrimeBtn">Hitung</button><div id="crimeResult" class="result-area"></div>
+      <div class="page-header">
+        <h2><img src="crime.webp" alt="Crime" class="header-icon" onerror="this.style.display='none'"> Crime Wave</h2>
+      </div>
+      <div class="card">
+        <h3><img src="crime.webp" alt="Crime" class="card-icon" onerror="this.style.display='none'"> Pengaturan Pack</h3>
+        <div class="input-group"><label>Pack:</label><input type="number" id="crimePackQty" value="1"></div>
+        <div class="input-group"><label>Harga:</label><input type="number" id="crimePackPrice" value="100"></div>
+      </div>
+      <div class="card">
+        <h3><img src="crime.webp" alt="Crime" class="card-icon" onerror="this.style.display='none'"> 5 Random Cards</h3>
+        <div class="input-group"><label>Harga/Kartu:</label>
+          <div class="price-mode-toggle" id="crimeModeToggle">
+            <span class="price-mode-btn active-price-mode" data-mode="perWl"><img src="box.webp" alt="Box" class="pm-icon" onerror="this.style.display='none'"> Item/WL</span>
+            <span class="price-mode-btn" data-mode="perItem"><img src="wl.png" alt="WL" class="pm-icon" onerror="this.style.display='none'"> WL/item</span>
+          </div>
+        </div>
+        <div id="crimePerWlGroup"><div class="input-group"><label>Item/WL:</label><input type="number" id="crimeItemPerWl" value="10"></div></div>
+        <div id="crimePerItemGroup" style="display:none;"><div class="input-group"><label>WL/item:</label><input type="number" id="crimeWlPerItem" value="0.1" step="0.01"></div></div>
+      </div>
+      <button id="calcCrimeBtn"><img src="crime.webp" alt="Crime" class="btn-icon" onerror="this.style.display='none'"> Hitung</button>
+      <div id="crimeResult" class="result-area"></div>
     </div>
 
     <!-- SURGERY SIMULATOR -->
     <div id="page-surgerysim" class="page">
-      <div class="page-header"><h2><i class="fas fa-syringe"></i> Surgery Simulator</h2><p>Coming Soon - Simulate surgeries and calculate tool usage</p></div>
-      <div class="card"><h3><i class="fas fa-flask"></i> Surgery Simulator</h3><p>This feature will allow you to simulate multiple surgeries at once and calculate the cost of tools needed.</p><p class="info-note">🚧 Under Development</p></div>
+      <div class="page-header">
+        <h2><img src="surge.webp" alt="Surgery Sim" class="header-icon" onerror="this.style.display='none'"> Surgery Simulator</h2>
+        <p>Simulate surgeries and calculate tool usage</p>
+      </div>
+      <div class="card">
+        <h3><img src="surge.webp" alt="Surgery Sim" class="card-icon" onerror="this.style.display='none'"> Surgery Simulator</h3>
+        <p>This feature will allow you to simulate multiple surgeries at once and calculate the cost of tools needed.</p>
+        <p class="info-note">🚧 Under Development</p>
+      </div>
     </div>
 
     <!-- STARTOPIA SIMULATOR -->
     <div id="page-startopiasim" class="page">
-      <div class="page-header"><h2><i class="fas fa-rocket"></i> Startopia Simulator</h2><p>Coming Soon - Simulate Startopia missions</p></div>
-      <div class="card"><h3><i class="fas fa-space-shuttle"></i> Startopia Simulator</h3><p>Simulate multiple Startopia missions and calculate potential rewards vs costs.</p><p class="info-note">🚧 Under Development</p></div>
+      <div class="page-header">
+        <h2><img src="ship.webp" alt="Startopia Sim" class="header-icon" onerror="this.style.display='none'"> Startopia Simulator</h2>
+        <p>Coming Soon - Simulate Startopia missions</p>
+      </div>
+      <div class="card">
+        <h3><img src="ship.webp" alt="Startopia Sim" class="card-icon" onerror="this.style.display='none'"> Startopia Simulator</h3>
+        <p>Simulate multiple Startopia missions and calculate potential rewards vs costs.</p>
+        <p class="info-note">🚧 Under Development</p>
+      </div>
     </div>
 
     <!-- CRIME SIMULATOR -->
     <div id="page-crimesim" class="page">
-      <div class="page-header"><h2><i class="fas fa-id-card"></i> Crime Simulator</h2><p>Coming Soon - Simulate crime actions</p></div>
-      <div class="card"><h3><i class="fas fa-mask"></i> Crime Simulator</h3><p>Simulate crime actions and calculate potential profits from cards and rewards.</p><p class="info-note">🚧 Under Development</p></div>
+      <div class="page-header">
+        <h2><img src="crime.webp" alt="Crime Sim" class="header-icon" onerror="this.style.display='none'"> Crime Simulator</h2>
+        <p>Coming Soon - Simulate crime actions</p>
+      </div>
+      <div class="card">
+        <h3><img src="crime.webp" alt="Crime Sim" class="card-icon" onerror="this.style.display='none'"> Crime Simulator</h3>
+        <p>Simulate crime actions and calculate potential profits from cards and rewards.</p>
+        <p class="info-note">🚧 Under Development</p>
+      </div>
     </div>
 
     <!-- WORLD PLANNER -->
     <div id="page-worldplanner" class="page">
-      <div class="page-header"><h2><i class="fas fa-globe"></i> World Planner</h2><p>Coming Soon - Plan your worlds</p></div>
-      <div class="card"><h3><i class="fas fa-map"></i> World Planner</h3><p>Plan world layouts, calculate block costs, and estimate total world expenses.</p><p class="info-note">🚧 Under Development</p></div>
+      <div class="page-header">
+        <h2><img src="globe.webp" alt="World" class="header-icon" onerror="this.style.display='none'"> World Planner</h2>
+        <p>Coming Soon - Plan your worlds</p>
+      </div>
+      <div class="card">
+        <h3><img src="globe.webp" alt="World" class="card-icon" onerror="this.style.display='none'"> World Planner</h3>
+        <p>Plan world layouts, calculate block costs, and estimate total world expenses.</p>
+        <p class="info-note">🚧 Under Development</p>
+      </div>
     </div>
 
     <!-- SET PLANNER -->
     <div id="page-setplanner" class="page">
-      <div class="page-header"><h2><i class="fas fa-tshirt"></i> Set Planner</h2><p>Coming Soon - Plan your item sets</p></div>
-      <div class="card"><h3><i class="fas fa-vest"></i> Set Planner</h3><p>Plan complete item sets, calculate total costs, and find the best deals.</p><p class="info-note">🚧 Under Development</p></div>
+      <div class="page-header">
+        <h2><img src="set.png" alt="Set" class="header-icon" onerror="this.style.display='none'"> Set Planner</h2>
+        <p>Coming Soon - Plan your item sets</p>
+      </div>
+      <div class="card">
+        <h3><img src="set.png" alt="Set" class="card-icon" onerror="this.style.display='none'"> Set Planner</h3>
+        <p>Plan complete item sets, calculate total costs, and find the best deals.</p>
+        <p class="info-note">🚧 Under Development</p>
+      </div>
     </div>
 
     <div class="footer">
       <p><i class="fas fa-leaf"></i> GrowTooLS - GT Tools | <i class="fas fa-gamepad"></i> For Growtopia players</p>
     </div>
   </div>
+
+  <!-- ===== CUSTOMIZE ===== -->
+  <button class="customize-toggle" id="customizeToggle" title="Customize Theme">
+    <i class="fas fa-palette"></i>
+  </button>
+  <div class="customize-panel" id="customizePanel">
+    <h3><i class="fas fa-paint-brush"></i> Customize Theme</h3>
+    <div class="color-row"><label>Primary</label><input type="color" id="colorPrimary" value="#6ee7b7"></div>
+    <div class="color-row"><label>Primary Dark</label><input type="color" id="colorPrimaryDark" value="#3b9e6d"></div>
+    <div class="color-row"><label>Primary BG</label><input type="color" id="colorPrimaryBg" value="#2a6e4f"></div>
+    <div class="color-row"><label>Sidebar BG</label><input type="color" id="colorSidebarBg" value="#0a0c10"></div>
+    <div class="color-row"><label>Card BG</label><input type="color" id="colorCardBg" value="#12161c"></div>
+    <div class="color-row"><label>Border</label><input type="color" id="colorBorder" value="#232a30"></div>
+    <div class="color-row"><label>Text</label><input type="color" id="colorText" value="#e8edf5"></div>
+    <button class="btn-reset" id="resetColors"><i class="fas fa-undo"></i> Reset to Default</button>
+  </div>
 </div>
 
 <script>
 (function(){
+// ==================== CUSTOMIZE THEME ====================
+const defaultColors = {
+  primary: '#6ee7b7',
+  primaryDark: '#3b9e6d',
+  primaryBg: '#2a6e4f',
+  sidebarBg: '#0a0c10',
+  cardBg: '#12161c',
+  border: '#232a30',
+  text: '#e8edf5'
+};
+
+function loadColors() {
+  const saved = localStorage.getItem('growtools_theme');
+  if (saved) {
+    try {
+      const colors = JSON.parse(saved);
+      Object.keys(colors).forEach(key => {
+        if (colors[key]) {
+          document.documentElement.style.setProperty(`--${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`, colors[key]);
+          const input = document.getElementById(`color${key.charAt(0).toUpperCase() + key.slice(1)}`);
+          if (input) input.value = colors[key];
+        }
+      });
+      return colors;
+    } catch(e) {}
+  }
+  return null;
+}
+
+function saveColors() {
+  const colors = {
+    primary: document.getElementById('colorPrimary').value,
+    primaryDark: document.getElementById('colorPrimaryDark').value,
+    primaryBg: document.getElementById('colorPrimaryBg').value,
+    sidebarBg: document.getElementById('colorSidebarBg').value,
+    cardBg: document.getElementById('colorCardBg').value,
+    border: document.getElementById('colorBorder').value,
+    text: document.getElementById('colorText').value
+  };
+  localStorage.setItem('growtools_theme', JSON.stringify(colors));
+  Object.keys(colors).forEach(key => {
+    document.documentElement.style.setProperty(`--${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`, colors[key]);
+  });
+}
+
+function resetColors() {
+  Object.keys(defaultColors).forEach(key => {
+    const input = document.getElementById(`color${key.charAt(0).toUpperCase() + key.slice(1)}`);
+    if (input) input.value = defaultColors[key];
+    document.documentElement.style.setProperty(`--${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`, defaultColors[key]);
+  });
+  localStorage.removeItem('growtools_theme');
+}
+
+loadColors();
+document.querySelectorAll('#customizePanel input[type="color"]').forEach(input => {
+  input.addEventListener('input', saveColors);
+});
+document.getElementById('resetColors').addEventListener('click', resetColors);
+
+const customizeToggle = document.getElementById('customizeToggle');
+const customizePanel = document.getElementById('customizePanel');
+customizeToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  customizePanel.classList.toggle('open');
+});
+document.addEventListener('click', (e) => {
+  if (!customizePanel.contains(e.target) && e.target !== customizeToggle) {
+    customizePanel.classList.remove('open');
+  }
+});
+
+// ==================== PRICE MODE UNTUK AUTOCLAVE ====================
+let buyPriceMode = 'perWl';
+
+function setupBuyPriceMode() {
+  const toggle = document.getElementById('buyPriceModeToggle');
+  if (!toggle) return;
+  
+  toggle.querySelectorAll('.price-mode-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      buyPriceMode = this.getAttribute('data-mode');
+      toggle.querySelectorAll('.price-mode-btn').forEach(b => b.classList.remove('active-price-mode'));
+      this.classList.add('active-price-mode');
+      
+      document.getElementById('buyPricePerWlGroup').style.display = buyPriceMode === 'perWl' ? 'block' : 'none';
+      document.getElementById('buyPricePerItemGroup').style.display = buyPriceMode === 'perItem' ? 'block' : 'none';
+      
+      calcAutoclave();
+    });
+  });
+}
+
+// ==================== ITEMS DATA ====================
+const surgeryItems = [
+  {name:"Surg-E", iconFile:"surge.webp", qtyPerPack:5},
+  {name:"Surgical Anesthetic", iconFile:"anesthetic.webp", qtyPerPack:20},
+  {name:"Surgical Antibiotics", iconFile:"antibiotics.webp", qtyPerPack:20},
+  {name:"Surgical Antiseptic", iconFile:"antiseptic.webp", qtyPerPack:20},
+  {name:"Surgical Clamp", iconFile:"clamp.webp", qtyPerPack:20},
+  {name:"Surgical Defibrillator", iconFile:"defibrillator.webp", qtyPerPack:20},
+  {name:"Surgical Lab Kit", iconFile:"labkit.webp", qtyPerPack:20},
+  {name:"Surgical Pins", iconFile:"pins.webp", qtyPerPack:20},
+  {name:"Surgical Scalpel", iconFile:"scalpel.webp", qtyPerPack:20},
+  {name:"Surgical Splint", iconFile:"splint.webp", qtyPerPack:20},
+  {name:"Surgical Sponge", iconFile:"sponge.webp", qtyPerPack:20},
+  {name:"Surgical Stitches", iconFile:"stitches.webp", qtyPerPack:20},
+  {name:"Surgical Transfusion", iconFile:"transfusion.webp", qtyPerPack:20},
+  {name:"Surgical Ultrasound", iconFile:"ultrasound.webp", qtyPerPack:20}
+];
+
+const autoclaveTools = [
+  {name:"Surgical Stitches", icon:"fas fa-cut"},
+  {name:"Surgical Antibiotics", icon:"fas fa-capsules"},
+  {name:"Surgical Anesthetic", icon:"fas fa-droplet"},
+  {name:"Surgical Scalpel", icon:"fas fa-khanda"},
+  {name:"Surgical Sponge", icon:"fas fa-hand-sparkles"},
+  {name:"Surgical Antiseptic", icon:"fas fa-pump-medical"},
+  {name:"Surgical Clamp", icon:"fas fa-hand-peace"},
+  {name:"Surgical Defibrillator", icon:"fas fa-bolt"},
+  {name:"Surgical Lab Kit", icon:"fas fa-flask"},
+  {name:"Surgical Pins", icon:"fas fa-thumbtack"},
+  {name:"Surgical Splint", icon:"fas fa-band-aid"},
+  {name:"Surgical Transfusion", icon:"fas fa-tint"},
+  {name:"Surgical Ultrasound", icon:"fas fa-waveform"}
+];
+
+const startopiaItems=[{name:"AI Brain",icon:"fas fa-brain",qtyPerPack:5},{name:"Cyborg Diplomat",icon:"fas fa-robot",qtyPerPack:5},{name:"Galactibolt",icon:"fas fa-bolt",qtyPerPack:5},{name:"Gigablaster",icon:"fas fa-explosion",qtyPerPack:5},{name:"Growton Torpedo",icon:"fas fa-rocket",qtyPerPack:5},{name:"HyperShields",icon:"fas fa-shield-halved",qtyPerPack:5},{name:"Quadriscanner",icon:"fas fa-radar",qtyPerPack:5},{name:"Space Meds",icon:"fas fa-prescription-bottle",qtyPerPack:5},{name:"Star Fuel",icon:"fas fa-gas-pump",qtyPerPack:25},{name:"Star Supplies",icon:"fas fa-box",qtyPerPack:5},{name:"Stellar Documents",icon:"fas fa-file-lines",qtyPerPack:5},{name:"Tactical Drone",icon:"fas fa-drone",qtyPerPack:5},{name:"Teleporter Charge",icon:"fas fa-bolt-lightning",qtyPerPack:5}];
+const fishingItems=[{name:"Fishing Rod",icon:"fas fa-fishing-rod",qtyPerPack:1},{name:"Tackle Box",icon:"fas fa-toolbox",qtyPerPack:1},{name:"Fish Tank",icon:"fas fa-fish-fins",qtyPerPack:10},{name:"Fish Tank Port",icon:"fas fa-door-open",qtyPerPack:1},{name:"Wiggly Worm",icon:"fas fa-worm",qtyPerPack:10},{name:"Nuclear Detonator",icon:"fas fa-bomb",qtyPerPack:1},{name:"Hand Drill",icon:"fas fa-drill",qtyPerPack:1}];
+
 // ==================== ROLE DATA ====================
 const roleData = {
   farmer: { name:"Farmer", icon:"🌾", capeType:'supplier', levels:[
@@ -488,11 +927,6 @@ const roleData = {
   ]}
 };
 
-const surgeryItems=[{name:"Surg-E",icon:"fas fa-bolt",qtyPerPack:5},{name:"Surgical Anesthetic",icon:"fas fa-droplet",qtyPerPack:20},{name:"Surgical Antibiotics",icon:"fas fa-capsules",qtyPerPack:20},{name:"Surgical Antiseptic",icon:"fas fa-pump-medical",qtyPerPack:20},{name:"Surgical Clamp",icon:"fas fa-hand-peace",qtyPerPack:20},{name:"Surgical Defibrillator",icon:"fas fa-bolt",qtyPerPack:20},{name:"Surgical Lab Kit",icon:"fas fa-flask",qtyPerPack:20},{name:"Surgical Pins",icon:"fas fa-thumbtack",qtyPerPack:20},{name:"Surgical Scalpel",icon:"fas fa-khanda",qtyPerPack:20},{name:"Surgical Splint",icon:"fas fa-band-aid",qtyPerPack:20},{name:"Surgical Sponge",icon:"fas fa-hand-sparkles",qtyPerPack:20},{name:"Surgical Stitches",icon:"fas fa-cut",qtyPerPack:20},{name:"Surgical Transfusion",icon:"fas fa-tint",qtyPerPack:20},{name:"Surgical Ultrasound",icon:"fas fa-waveform",qtyPerPack:20}];
-const autoclaveTools=[{name:"Surgical Anesthetic",icon:"fas fa-droplet"},{name:"Surgical Antibiotics",icon:"fas fa-capsules"},{name:"Surgical Antiseptic",icon:"fas fa-pump-medical"},{name:"Surgical Clamp",icon:"fas fa-hand-peace"},{name:"Surgical Defibrillator",icon:"fas fa-bolt"},{name:"Surgical Lab Kit",icon:"fas fa-flask"},{name:"Surgical Pins",icon:"fas fa-thumbtack"},{name:"Surgical Scalpel",icon:"fas fa-khanda"},{name:"Surgical Splint",icon:"fas fa-band-aid"},{name:"Surgical Sponge",icon:"fas fa-hand-sparkles"},{name:"Surgical Transfusion",icon:"fas fa-tint"},{name:"Surgical Ultrasound",icon:"fas fa-waveform"}];
-const startopiaItems=[{name:"AI Brain",icon:"fas fa-brain",qtyPerPack:5},{name:"Cyborg Diplomat",icon:"fas fa-robot",qtyPerPack:5},{name:"Galactibolt",icon:"fas fa-bolt",qtyPerPack:5},{name:"Gigablaster",icon:"fas fa-explosion",qtyPerPack:5},{name:"Growton Torpedo",icon:"fas fa-rocket",qtyPerPack:5},{name:"HyperShields",icon:"fas fa-shield-halved",qtyPerPack:5},{name:"Quadriscanner",icon:"fas fa-radar",qtyPerPack:5},{name:"Space Meds",icon:"fas fa-prescription-bottle",qtyPerPack:5},{name:"Star Fuel",icon:"fas fa-gas-pump",qtyPerPack:25},{name:"Star Supplies",icon:"fas fa-box",qtyPerPack:5},{name:"Stellar Documents",icon:"fas fa-file-lines",qtyPerPack:5},{name:"Tactical Drone",icon:"fas fa-drone",qtyPerPack:5},{name:"Teleporter Charge",icon:"fas fa-bolt-lightning",qtyPerPack:5}];
-const fishingItems=[{name:"Fishing Rod",icon:"fas fa-fishing-rod",qtyPerPack:1},{name:"Tackle Box",icon:"fas fa-toolbox",qtyPerPack:1},{name:"Fish Tank",icon:"fas fa-fish-fins",qtyPerPack:10},{name:"Fish Tank Port",icon:"fas fa-door-open",qtyPerPack:1},{name:"Wiggly Worm",icon:"fas fa-worm",qtyPerPack:10},{name:"Nuclear Detonator",icon:"fas fa-bomb",qtyPerPack:1},{name:"Hand Drill",icon:"fas fa-drill",qtyPerPack:1}];
-
 let surgeryItemData={},startopiaItemData={},fishingItemData={},crimeMode='perWl',buyMode='perWl',sellMode='perWl';
 
 function initData(d,i){i.forEach((_,j)=>{if(!d[j])d[j]={mode:'perWl',itemPerWl:10,wlPerItem:0.1};});}
@@ -559,8 +993,23 @@ function calculateRoleQuest(){
   const rd=document.getElementById('roleResult');
   if(rd){
     let ci='';
-    if((ct==='supplier'&&role.capeType==='supplier')||(ct==='crafter'&&role.capeType==='crafter'))ci='<i class="fas fa-cape"></i> Cape: <strong>+5%</strong> (active)<br>';
-    rd.innerHTML=`<i class="fas fa-chart-simple"></i> <strong>${role.icon} ${role.name}</strong><br><i class="fas fa-level-up-alt"></i> Lv <strong>${cl}</strong> → <strong>${tl}</strong><br><i class="fas fa-star"></i> Base: <strong>${bpq.toLocaleString()}</strong><br><i class="fas fa-star"></i> Effective: <strong>${epq.toLocaleString()}</strong> (×${bm.toFixed(2)})<br>${bs==='jack'?'<i class="fas fa-tshirt"></i> Jack Set: <strong>+3%</strong><br>':''}${ci}<i class="fas fa-bolt"></i> Points: <strong>${cp.toLocaleString()}</strong> / ${pnc.toLocaleString()}<br><div class="level-progress-bar"><div class="level-progress-fill" style="width:${Math.min(100,prog)}%;"></div></div>Progress: <strong>${prog.toFixed(1)}%</strong><br><i class="fas fa-tasks"></i> Sisa: <strong>${qnc.toLocaleString()} quest</strong><br><hr><i class="fas fa-arrow-right"></i> Level: <strong>${tl-cl}</strong><br><i class="fas fa-star"></i> Total Points: <strong>${tpn.toLocaleString()}</strong><br><i class="fas fa-tasks"></i> Est. Quest: <strong>~${tbq.toLocaleString()}</strong><br><hr><i class="fas fa-gift"></i> Reward Lv${tl}:<br><span style="font-size:0.75rem;">${td.reward}</span>`;
+    if((ct==='supplier'&&role.capeType==='supplier')||(ct==='crafter'&&role.capeType==='crafter'))ci='<img src="cape.webp" alt="Cape" class="result-icon" onerror="this.style.display=\'none\'"> Cape: <strong>+5%</strong> (active)<br>';
+    rd.innerHTML=`<div class="result-row"><img src="roles.png" alt="Role" class="r-icon" onerror="this.style.display=\'none\'"> <strong>${role.icon} ${role.name}</strong></div>
+    <div class="result-row"><img src="exp.webp" alt="Level" class="r-icon" onerror="this.style.display=\'none\'"> Lv <strong>${cl}</strong> → <strong>${tl}</strong></div>
+    <div class="result-row"><img src="star.webp" alt="Star" class="r-icon" onerror="this.style.display=\'none\'"> Base: <strong>${bpq.toLocaleString()}</strong></div>
+    <div class="result-row"><img src="star.webp" alt="Star" class="r-icon" onerror="this.style.display=\'none\'"> Effective: <strong>${epq.toLocaleString()}</strong> (×${bm.toFixed(2)})</div>
+    ${bs==='jack'?'<div class="result-row"><img src="set.png" alt="Set" class="r-icon" onerror="this.style.display=\'none\'"> Jack Set: <strong>+3%</strong></div>':''}
+    ${ci}
+    <div class="result-row"><img src="bolt.webp" alt="Bolt" class="r-icon" onerror="this.style.display=\'none\'"> Points: <strong>${cp.toLocaleString()}</strong> / ${pnc.toLocaleString()}</div>
+    <div class="level-progress-bar"><div class="level-progress-fill" style="width:${Math.min(100,prog)}%;"></div></div>
+    <div class="result-row">Progress: <strong>${prog.toFixed(1)}%</strong></div>
+    <div class="result-row"><img src="quest.webp" alt="Quest" class="r-icon" onerror="this.style.display=\'none\'"> Sisa: <strong>${qnc.toLocaleString()} quest</strong></div>
+    <hr class="result-divider">
+    <div class="result-row"><img src="arrow.webp" alt="Arrow" class="r-icon" onerror="this.style.display=\'none\'"> Level: <strong>${tl-cl}</strong></div>
+    <div class="result-row"><img src="star.webp" alt="Star" class="r-icon" onerror="this.style.display=\'none\'"> Total Points: <strong>${tpn.toLocaleString()}</strong></div>
+    <div class="result-row"><img src="quest.webp" alt="Quest" class="r-icon" onerror="this.style.display=\'none\'"> Est. Quest: <strong>~${tbq.toLocaleString()}</strong></div>
+    <hr class="result-divider">
+    <div class="result-row"><img src="gift.webp" alt="Gift" class="r-icon" onerror="this.style.display=\'none\'"> Reward Lv${tl}: <span style="font-size:0.75rem;">${td.reward}</span></div>`;
   }
 }
 
@@ -576,7 +1025,16 @@ function calculateLevel(){
   const cr=document.getElementById(`expRow${cl}`);if(cr)cr.classList.add('current-row');
   const trr=document.getElementById(`expRow${tl}`);if(trr)trr.classList.add('target-row');
   const rd=document.getElementById('levelResult');
-  if(rd)rd.innerHTML=`<strong>LEVEL</strong><br>Lv: <strong>${cl}</strong> → <strong>${tl}</strong><br>EXP Lv${cl}: <strong>${enc.toLocaleString()}</strong><br>Current: <strong>${ce.toLocaleString()}</strong> / ${enc.toLocaleString()}<br><div class="level-progress-bar"><div class="level-progress-fill" style="width:${Math.min(100,ep)}%;"></div></div>Progress: <strong>${ep.toFixed(1)}%</strong><br><hr>Level: <strong>${tl-cl}</strong><br>Total EXP: <strong>${tne.toLocaleString()}</strong><br>EXP needed: <strong>${esn.toLocaleString()}</strong>`;
+  if(rd)rd.innerHTML=`<div class="result-row"><img src="exp.webp" alt="Level" class="r-icon" onerror="this.style.display=\'none\'"> <strong>LEVEL</strong></div>
+    <div class="result-row"><img src="exp.webp" alt="Level" class="r-icon" onerror="this.style.display=\'none\'"> Lv: <strong>${cl}</strong> → <strong>${tl}</strong></div>
+    <div class="result-row"><img src="exp.webp" alt="Level" class="r-icon" onerror="this.style.display=\'none\'"> EXP Lv${cl}: <strong>${enc.toLocaleString()}</strong></div>
+    <div class="result-row"><img src="exp.webp" alt="Level" class="r-icon" onerror="this.style.display=\'none\'"> Current: <strong>${ce.toLocaleString()}</strong> / ${enc.toLocaleString()}</div>
+    <div class="level-progress-bar"><div class="level-progress-fill" style="width:${Math.min(100,ep)}%;"></div></div>
+    <div class="result-row">Progress: <strong>${ep.toFixed(1)}%</strong></div>
+    <hr class="result-divider">
+    <div class="result-row"><img src="arrow.webp" alt="Arrow" class="r-icon" onerror="this.style.display=\'none\'"> Level: <strong>${tl-cl}</strong></div>
+    <div class="result-row"><img src="exp.webp" alt="Level" class="r-icon" onerror="this.style.display=\'none\'"> Total EXP: <strong>${tne.toLocaleString()}</strong></div>
+    <div class="result-row"><img src="exp.webp" alt="Level" class="r-icon" onerror="this.style.display=\'none\'"> EXP needed: <strong>${esn.toLocaleString()}</strong></div>`;
 }
 
 function renderGrid(gid,items,dobj,prefix,cfn){
@@ -584,28 +1042,205 @@ function renderGrid(gid,items,dobj,prefix,cfn){
   items.forEach((item,i)=>{
     const data=dobj[i]||{mode:'perWl',itemPerWl:10,wlPerItem:0.1};const mode=data.mode;
     const div=document.createElement('div');div.className='item-row';div.setAttribute('data-index',i);
-    div.innerHTML=`<div class="item-name"><i class="${item.icon}"></i> ${item.name}<span class="badge">${item.qtyPerPack}/pack</span></div><div class="price-mode-toggle" id="${prefix}ModeToggle_${i}"><span class="price-mode-btn ${mode==='perWl'?'active-price-mode':''}" data-mode="perWl">📦 Item/WL</span><span class="price-mode-btn ${mode==='perItem'?'active-price-mode':''}" data-mode="perItem">💰 WL/item</span></div><div id="${prefix}PerWlGroup_${i}" style="${mode==='perWl'?'display:block':'display:none'}"><div class="price-input-group"><i class="fas fa-boxes"></i> Item/WL: <input type="number" id="${prefix}ItemPerWl_${i}" value="${data.itemPerWl}" step="1" min="1"></div></div><div id="${prefix}PerItemGroup_${i}" style="${mode==='perItem'?'display:block':'display:none'}"><div class="price-input-group"><i class="fas fa-coins"></i> WL/item: <input type="number" id="${prefix}WlPerItem_${i}" value="${data.wlPerItem}" step="0.01" min="0.01"></div></div><div class="result-preview" id="${prefix}Preview_${i}" style="margin-top:8px;font-size:0.75rem;color:#5a8f7a;"></div>`;
+    const iconHtml = item.iconFile ? `<img src="${item.iconFile}" alt="${item.name}" class="item-icon" onerror="this.style.display='none'">` : `<i class="${item.icon}"></i>`;
+    div.innerHTML=`<div class="item-name">${iconHtml} ${item.name}<span class="badge">${item.qtyPerPack}/pack</span></div><div class="price-mode-toggle" id="${prefix}ModeToggle_${i}"><span class="price-mode-btn ${mode==='perWl'?'active-price-mode':''}" data-mode="perWl"><img src="box.webp" alt="Box" class="pm-icon" onerror="this.style.display='none'"> Item/WL</span><span class="price-mode-btn ${mode==='perItem'?'active-price-mode':''}" data-mode="perItem"><img src="wl.png" alt="WL" class="pm-icon" onerror="this.style.display='none'"> WL/item</span></div><div id="${prefix}PerWlGroup_${i}" style="${mode==='perWl'?'display:block':'display:none'}"><div class="price-input-group"><i class="fas fa-boxes"></i> Item/WL: <input type="number" id="${prefix}ItemPerWl_${i}" value="${data.itemPerWl}" step="1" min="1"></div></div><div id="${prefix}PerItemGroup_${i}" style="${mode==='perItem'?'display:block':'display:none'}"><div class="price-input-group"><i class="fas fa-coins"></i> WL/item: <input type="number" id="${prefix}WlPerItem_${i}" value="${data.wlPerItem}" step="0.01" min="0.01"></div></div><div class="result-preview" id="${prefix}Preview_${i}" style="margin-top:8px;font-size:0.75rem;color:#5a8f7a;"></div>`;
     g.appendChild(div);
     div.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',(e)=>{e.stopPropagation();const nm=b.getAttribute('data-mode');const pwi=document.getElementById(`${prefix}ItemPerWl_${i}`);const ppi=document.getElementById(`${prefix}WlPerItem_${i}`);if(pwi)dobj[i].itemPerWl=parseFloat(pwi.value)||1;if(ppi)dobj[i].wlPerItem=parseFloat(ppi.value)||0.01;dobj[i].mode=nm;renderGrid(gid,items,dobj,prefix,cfn);cfn();}));
     const pwi=document.getElementById(`${prefix}ItemPerWl_${i}`);const ppi=document.getElementById(`${prefix}WlPerItem_${i}`);if(pwi)pwi.addEventListener('input',()=>{dobj[i].itemPerWl=parseFloat(pwi.value)||1;cfn();});if(ppi)ppi.addEventListener('input',()=>{dobj[i].wlPerItem=parseFloat(ppi.value)||0.01;cfn();});
   });
 }
 
-function calcPack(pq,pp,items,dobj,prefix,rid){const pqV=parseFloat(document.getElementById(pq)?.value)||1;const ppV=parseFloat(document.getElementById(pp)?.value)||0;const tm=pqV*ppV;let gw=0;items.forEach((item,i)=>{const tq=item.qtyPerPack*pqV;const d=dobj[i]||{mode:'perWl',itemPerWl:10,wlPerItem:0.1};let wv=d.mode==='perWl'?tq/d.itemPerWl:tq*d.wlPerItem;const ps=document.getElementById(`${prefix}Preview_${i}`);if(ps)ps.innerHTML=`= ${wv.toFixed(2)} WL`;gw+=wv;});const profit=gw-tm,roi=tm>0?(profit/tm*100):0;const rd=document.getElementById(rid);if(rd)rd.innerHTML=`<strong>RINGKASAN</strong><br>Pack: ${pqV}<br>Harga: ${ppV.toFixed(2)} WL<br>Modal: ${tm.toFixed(2)} WL<br><strong>Jual: ${gw.toFixed(2)} WL</strong><br>Profit: ${profit.toFixed(2)} WL | ROI: ${roi.toFixed(1)}%`;}
+// ===== AUTOCLAVE TOOLS RENDER =====
+function renderAutoclaveTools() {
+  const grid = document.getElementById('autoclaveToolsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  autoclaveTools.forEach((tool, index) => {
+    const div = document.createElement('div');
+    div.className = 'item-row';
+    div.innerHTML = `
+      <div class="item-name">
+        <i class="${tool.icon}"></i> ${tool.name}
+        <span class="badge" id="autoclave-badge-${index}">0 Stitches</span>
+      </div>
+      <div class="toggle-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="autoclave-toggle-${index}" checked>
+          <span class="toggle-text on">Tukar</span>
+          <span class="toggle-text off">Simpan</span>
+        </label>
+        <span style="font-size:0.7rem;color:var(--text-secondary);margin-left:auto;" id="autoclave-result-${index}">
+          Tukar: 0 | Sisa: 0
+        </span>
+      </div>
+    `;
+    grid.appendChild(div);
+    
+    const checkbox = document.getElementById(`autoclave-toggle-${index}`);
+    if (checkbox) {
+      checkbox.addEventListener('change', calcAutoclave);
+    }
+  });
+}
+
+// ===== AUTOCLAVE CALCULATOR =====
+function calcAutoclave() {
+  const amount = parseInt(document.getElementById('autoclaveAmount')?.value) || 0;
+  const sellPricePer200 = parseFloat(document.getElementById('stitchesPrice200')?.value) || 0;
+  const EXCHANGE_RATE = 20; // 20 alat = 1 Stitches
+  
+  // Hitung harga beli per alat berdasarkan mode
+  let buyPricePerTool = 0;
+  if (buyPriceMode === 'perWl') {
+    const itemPerWl = parseFloat(document.getElementById('buyPriceItemPerWl')?.value) || 1;
+    buyPricePerTool = itemPerWl > 0 ? 1 / itemPerWl : 0;
+  } else {
+    buyPricePerTool = parseFloat(document.getElementById('buyPriceWlPerItem')?.value) || 0;
+  }
+
+  let totalStitches = 0;
+  let totalToolsUsed = 0;
+  let totalModal = 0;
+  let totalJual = 0;
+
+  autoclaveTools.forEach((tool, index) => {
+    const checkbox = document.getElementById(`autoclave-toggle-${index}`);
+    const isChecked = checkbox ? checkbox.checked : true;
+    
+    // Hitung berapa Stitches dari alat ini (20 alat = 1 Stitches)
+    const stitchesFromTool = isChecked ? Math.floor(amount / EXCHANGE_RATE) : 0;
+    const toolsUsed = isChecked ? Math.floor(amount / EXCHANGE_RATE) * EXCHANGE_RATE : 0;
+    const leftover = isChecked ? amount % EXCHANGE_RATE : amount;
+    const modalPerTool = toolsUsed * buyPricePerTool;
+    const jualPerTool = stitchesFromTool * (sellPricePer200 / 200);
+
+    // Update badge
+    const badge = document.getElementById(`autoclave-badge-${index}`);
+    if (badge) badge.textContent = `${stitchesFromTool} Stitches`;
+
+    // Update result per tool
+    const resultSpan = document.getElementById(`autoclave-result-${index}`);
+    if (resultSpan) {
+      const priceDisplay = buyPriceMode === 'perWl' ? 
+        `${(1/buyPricePerTool).toFixed(2)}/WL` : 
+        `${buyPricePerTool.toFixed(2)} WL`;
+      resultSpan.innerHTML = `Tukar: <strong style="color:var(--primary-color);">${toolsUsed}</strong> | Sisa: <strong style="color:#ff6b6b;">${leftover}</strong> | Modal: ${modalPerTool.toFixed(2)} WL | Jual: ${jualPerTool.toFixed(2)} WL`;
+    }
+
+    totalStitches += stitchesFromTool;
+    totalToolsUsed += toolsUsed;
+    totalModal += modalPerTool;
+    totalJual += jualPerTool;
+  });
+
+  const profit = totalJual - totalModal;
+  const roi = totalModal > 0 ? (profit / totalModal) * 100 : 0;
+
+  // Update hasil utama
+  document.getElementById('resultTotalStitches').textContent = totalStitches.toLocaleString();
+  document.getElementById('resultToolsUsed').textContent = totalToolsUsed.toLocaleString();
+  document.getElementById('resultModal').textContent = `${totalModal.toFixed(2)} WL`;
+  document.getElementById('resultJual').textContent = `${totalJual.toFixed(2)} WL`;
+  
+  const profitEl = document.getElementById('resultProfit');
+  profitEl.textContent = `${profit.toFixed(2)} WL`;
+  profitEl.style.color = profit >= 0 ? '#6ee7b7' : '#ff6b6b';
+  
+  const roiEl = document.getElementById('resultROI');
+  roiEl.textContent = `${roi.toFixed(1)}%`;
+  roiEl.style.color = roi >= 0 ? '#6ee7b7' : '#ff6b6b';
+}
+
+// ===== PACK CALCULATIONS =====
+function calcPack(pq,pp,items,dobj,prefix,rid){
+  const pqV=parseFloat(document.getElementById(pq)?.value)||1;
+  const ppV=parseFloat(document.getElementById(pp)?.value)||0;
+  const tm=pqV*ppV;
+  let gw=0;
+  items.forEach((item,i)=>{
+    const tq=item.qtyPerPack*pqV;
+    const d=dobj[i]||{mode:'perWl',itemPerWl:10,wlPerItem:0.1};
+    let wv=d.mode==='perWl'?tq/d.itemPerWl:tq*d.wlPerItem;
+    const ps=document.getElementById(`${prefix}Preview_${i}`);
+    if(ps)ps.innerHTML=`= ${wv.toFixed(2)} WL`;
+    gw+=wv;
+  });
+  const profit=gw-tm,roi=tm>0?(profit/tm*100):0;
+  const iconMap = {
+    'surgery': 'surg.webp',
+    'startopia': 'startopia.webp',
+    'fishing': 'whale.webp',
+    'crime': 'crime.webp'
+  };
+  const packIcon = iconMap[prefix] || 'box.webp';
+  const rd=document.getElementById(rid);
+  if(rd)rd.innerHTML=`<div class="result-grid-custom">
+    <div class="result-item-custom"><img src="${packIcon}" alt="Pack" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Pack</div><div class="r-value">${pqV}</div></div>
+    <div class="result-item-custom"><img src="wl.png" alt="Price" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Harga/Pack</div><div class="r-value">${ppV.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="wl.png" alt="Modal" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Modal</div><div class="r-value">${tm.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="wl.png" alt="Jual" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Jual</div><div class="r-value" style="color:#6ee7b7;">${gw.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="profit.webp" alt="Profit" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Profit</div><div class="r-value" style="color:${profit>=0?'#6ee7b7':'#ff6b6b'};">${profit.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="roi.webp" alt="ROI" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">ROI</div><div class="r-value" style="color:${roi>=0?'#6ee7b7':'#ff6b6b'};">${roi.toFixed(1)}%</div></div>
+  </div>`;
+}
+
 function calcS(){calcPack('packQty','packPrice',surgeryItems,surgeryItemData,'surgery','surgeryResult');}
 function calcSt(){calcPack('startopiaPackQty','startopiaPackPrice',startopiaItems,startopiaItemData,'startopia','startopiaResult');}
 function calcF(){calcPack('fishingPackQty','fishingPackPrice',fishingItems,fishingItemData,'fishing','fishingResult');}
-function calcCrime(){const pq=parseFloat(document.getElementById('crimePackQty')?.value)||1;const pp=parseFloat(document.getElementById('crimePackPrice')?.value)||0;const tm=pq*pp;let cp=0,pd='';if(crimeMode==='perWl'){const iw=parseFloat(document.getElementById('crimeItemPerWl')?.value)||1;cp=1/iw;pd=`${iw} card/WL`;}else{cp=parseFloat(document.getElementById('crimeWlPerItem')?.value)||0;pd=`${cp.toFixed(2)} WL/card`;}const tc=pq*5,tj=tc*cp,profit=tj-tm,roi=tm>0?(profit/tm*100):0;const rd=document.getElementById('crimeResult');if(rd)rd.innerHTML=`<strong>CRIME WAVE</strong><br>Pack: ${pq}<br>Harga: ${pp.toFixed(2)} WL<br>Kartu: ${tc}<br>Modal: ${tm.toFixed(2)} WL<br><strong>Jual: ${tj.toFixed(2)} WL</strong><br>Profit: ${profit.toFixed(2)} WL | ROI: ${roi.toFixed(1)}%`;}
+
+function calcCrime(){
+  const pq=parseFloat(document.getElementById('crimePackQty')?.value)||1;
+  const pp=parseFloat(document.getElementById('crimePackPrice')?.value)||0;
+  const tm=pq*pp;
+  let cp=0,pd='';
+  if(crimeMode==='perWl'){
+    const iw=parseFloat(document.getElementById('crimeItemPerWl')?.value)||1;
+    cp=1/iw;
+    pd=`${iw} card/WL`;
+  }else{
+    cp=parseFloat(document.getElementById('crimeWlPerItem')?.value)||0;
+    pd=`${cp.toFixed(2)} WL/card`;
+  }
+  const tc=pq*5,tj=tc*cp,profit=tj-tm,roi=tm>0?(profit/tm*100):0;
+  const rd=document.getElementById('crimeResult');
+  if(rd)rd.innerHTML=`<div class="result-grid-custom">
+    <div class="result-item-custom"><img src="crime.webp" alt="Pack" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Pack</div><div class="r-value">${pq}</div></div>
+    <div class="result-item-custom"><img src="wl.png" alt="Price" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Harga/Pack</div><div class="r-value">${pp.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="card.webp" alt="Cards" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Kartu</div><div class="r-value">${tc}</div></div>
+    <div class="result-item-custom"><img src="wl.png" alt="Modal" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Modal</div><div class="r-value">${tm.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="wl.png" alt="Jual" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Jual</div><div class="r-value" style="color:#6ee7b7;">${tj.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="profit.webp" alt="Profit" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Profit</div><div class="r-value" style="color:${profit>=0?'#6ee7b7':'#ff6b6b'};">${profit.toFixed(2)} WL</div></div>
+  </div>`;
+}
+
+function setupVendingModes(){
+  const bt=document.getElementById('buyModeToggle'),st=document.getElementById('sellModeToggle');
+  if(bt)bt.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{buyMode=b.getAttribute('data-mode');bt.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode'));b.classList.add('active-price-mode');document.getElementById('buyPerWlGroup').style.display=buyMode==='perWl'?'block':'none';document.getElementById('buyPerItemGroup').style.display=buyMode==='perItem'?'block':'none';calcVending();}));
+  if(st)st.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{sellMode=b.getAttribute('data-mode');st.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode'));b.classList.add('active-price-mode');document.getElementById('sellPerWlGroup').style.display=sellMode==='perWl'?'block':'none';document.getElementById('sellPerItemGroup').style.display=sellMode==='perItem'?'block':'none';calcVending();}));
+}
+
+function calcVending(){
+  const q=parseFloat(document.getElementById('vendingQty')?.value)||0;
+  let bp,sp,bd,sd;
+  if(buyMode==='perWl'){const iw=parseFloat(document.getElementById('buyItemPerWl')?.value)||1;bp=1/iw;bd=`${iw}/WL`;}
+  else{bp=parseFloat(document.getElementById('buyWlPerItem')?.value)||0;bd=`${bp.toFixed(2)} WL`;}
+  if(sellMode==='perWl'){const iw=parseFloat(document.getElementById('sellItemPerWl')?.value)||1;sp=1/iw;sd=`${iw}/WL`;}
+  else{sp=parseFloat(document.getElementById('sellWlPerItem')?.value)||0;sd=`${sp.toFixed(2)} WL`;}
+  const tb=bp*q,ts2=sp*q,profit=ts2-tb,roi=tb>0?(profit/tb*100):0;
+  const rd=document.getElementById('vendingResult');
+  if(rd)rd.innerHTML=`<div class="result-grid-custom">
+    <div class="result-item-custom"><img src="box.webp" alt="Buy" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Beli</div><div class="r-value">${bd}</div></div>
+    <div class="result-item-custom"><img src="box.webp" alt="Sell" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Jual</div><div class="r-value">${sd}</div></div>
+    <div class="result-item-custom"><img src="box.webp" alt="Qty" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Qty</div><div class="r-value">${q}</div></div>
+    <div class="result-item-custom"><img src="wl.png" alt="Modal" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Modal</div><div class="r-value">${tb.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="wl.png" alt="Jual" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Jual</div><div class="r-value" style="color:#6ee7b7;">${ts2.toFixed(2)} WL</div></div>
+    <div class="result-item-custom"><img src="profit.webp" alt="Profit" class="r-icon-big" onerror="this.style.display='none'"><div class="r-label">Profit</div><div class="r-value" style="color:${profit>=0?'#6ee7b7':'#ff6b6b'};">${profit.toFixed(2)} WL</div></div>
+  </div>`;
+}
 
 function setupCrimeMode(){const t=document.getElementById('crimeModeToggle');if(!t)return;t.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{crimeMode=b.getAttribute('data-mode');t.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode'));b.classList.add('active-price-mode');document.getElementById('crimePerWlGroup').style.display=crimeMode==='perWl'?'block':'none';document.getElementById('crimePerItemGroup').style.display=crimeMode==='perItem'?'block':'none';calcCrime();}));}
 
-function populateAutoclave(){const s=document.getElementById('autoclaveToolSelect');if(!s)return;s.innerHTML='<option value="">-- Select --</option>';autoclaveTools.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t.name;s.appendChild(o);});}
-function toDLWL(w){const dl=Math.floor(w/100),rw=Math.floor(w%100);return`${dl} DL (${dl} DL, ${rw} WL)`;}
-
-function calcAutoclave(){const a=parseInt(document.getElementById('autoclaveAmount')?.value)||0;const si=document.getElementById('autoclaveToolSelect')?.value;const tr=parseFloat(document.getElementById('toolRate')?.value)||1;const sp=parseFloat(document.getElementById('stitchesPrice200')?.value)||0;if(si===""||si===undefined){document.getElementById('autoclaveResult').innerHTML='Pilih tool!';return;}const sIdx=parseInt(si),st=autoclaveTools[sIdx],cy=Math.floor(a/20),ts=cy,otc=cy;const wds=a/tr,spi=sp/200,wfs=ts*spi,bet=wfs>wds?'stitches':'direct';const rd=document.getElementById('autoclaveResult');if(rd){let h=`<div class="result-grid"><div class="result-card"><div class="label">Stitches</div><div class="value">${ts.toLocaleString()}</div></div><div class="result-card"><div class="label">WL Direct</div><div class="value">${wds.toFixed(2)} WL</div></div><div class="result-card"><div class="label">WL Stitches</div><div class="value">${wfs.toFixed(2)} WL</div></div><div class="result-card" style="background:${bet==='stitches'?'#1a3a2a':'#3a2a1a'};"><div class="label">Better</div><div class="value" style="color:${bet==='stitches'?'#6ee7b7':'#e7b76e'};">Stitches</div></div></div><hr><div style="display:flex;gap:12px;flex-wrap:wrap;"><i class="fas fa-cut" style="color:#6ee7b7;"></i><strong>Stitches</strong><span class="badge">${ts.toLocaleString()}</span></div><div style="margin-top:8px;display:flex;gap:12px;"><i class="${st.icon}"></i><strong>${st.name}</strong><span class="badge" style="background:#3a2a1a;">${a.toLocaleString()}</span></div><div class="result-items-grid">`;autoclaveTools.forEach(t=>{if(t.name===st.name)return;h+=`<div class="result-item-mini"><i class="${t.icon}"></i><br>${t.name.replace('Surgical ','')}<div class="count">${otc.toLocaleString()}</div></div>`;});h+='</div>';rd.innerHTML=h;}}
-
-function setupVendingModes(){const bt=document.getElementById('buyModeToggle'),st=document.getElementById('sellModeToggle');if(bt)bt.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{buyMode=b.getAttribute('data-mode');bt.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode'));b.classList.add('active-price-mode');document.getElementById('buyPerWlGroup').style.display=buyMode==='perWl'?'block':'none';document.getElementById('buyPerItemGroup').style.display=buyMode==='perItem'?'block':'none';calcVending();}));if(st)st.querySelectorAll('.price-mode-btn').forEach(b=>b.addEventListener('click',()=>{sellMode=b.getAttribute('data-mode');st.querySelectorAll('.price-mode-btn').forEach(x=>x.classList.remove('active-price-mode'));b.classList.add('active-price-mode');document.getElementById('sellPerWlGroup').style.display=sellMode==='perWl'?'block':'none';document.getElementById('sellPerItemGroup').style.display=sellMode==='perItem'?'block':'none';calcVending();}));}
-function calcVending(){const q=parseFloat(document.getElementById('vendingQty')?.value)||0;let bp,sp,bd,sd;if(buyMode==='perWl'){const iw=parseFloat(document.getElementById('buyItemPerWl')?.value)||1;bp=1/iw;bd=`${iw}/WL`;}else{bp=parseFloat(document.getElementById('buyWlPerItem')?.value)||0;bd=`${bp.toFixed(2)} WL`;}if(sellMode==='perWl'){const iw=parseFloat(document.getElementById('sellItemPerWl')?.value)||1;sp=1/iw;sd=`${iw}/WL`;}else{sp=parseFloat(document.getElementById('sellWlPerItem')?.value)||0;sd=`${sp.toFixed(2)} WL`;}const tb=bp*q,ts2=sp*q,profit=ts2-tb,roi=tb>0?(profit/tb*100):0;const rd=document.getElementById('vendingResult');if(rd)rd.innerHTML=`<strong>HASIL</strong><br>Beli: ${bd}<br>Jual: ${sd}<br>Qty: ${q}<br>Modal: ${tb.toFixed(2)} WL<br><strong>Jual: ${ts2.toFixed(2)} WL</strong><br>Profit: ${profit.toFixed(2)} WL | ROI: ${roi.toFixed(1)}%`;}
+function populateAutoclaveSelect(){const s=document.getElementById('autoclaveToolSelect');if(!s)return;s.innerHTML='<option value="">-- Pilih Alat --</option>';autoclaveTools.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t.name;s.appendChild(o);});}
 
 // ==================== NAVIGATION ====================
 const pages=['dashboard','vending','surgery','autoclave','startopia','fishing','crime','surgerysim','startopiasim','crimesim','worldplanner','setplanner','level','role'];
@@ -616,12 +1251,13 @@ function showPage(pid){
   document.querySelectorAll('.nav-item').forEach(n=>{n.classList.remove('active');if(n.getAttribute('data-page')===pid)n.classList.add('active');});
   localStorage.setItem('currentPage',pid);
   if(pid==='surgery'){renderSurgeryGrid();calcS();}
-  if(pid==='autoclave')populateAutoclave();
+  if(pid==='autoclave'){populateAutoclaveSelect();renderAutoclaveTools();calcAutoclave();}
   if(pid==='startopia'){renderStartopiaGrid();calcSt();}
   if(pid==='fishing'){renderFishingGrid();calcF();}
   if(pid==='crime')calcCrime();
   if(pid==='level')calculateLevel();
   if(pid==='role'){generateRoleTable();calculateRoleQuest();}
+  if(pid==='vending')calcVending();
   const sb=document.getElementById('sidebar');if(window.innerWidth<=768&&sb.classList.contains('open'))sb.classList.remove('open');
 }
 
@@ -647,7 +1283,8 @@ document.getElementById('sellWlPerItem')?.addEventListener('input',calcVending);
 document.getElementById('calcAutoclaveBtn')?.addEventListener('click',calcAutoclave);
 document.getElementById('autoclaveAmount')?.addEventListener('input',calcAutoclave);
 document.getElementById('autoclaveToolSelect')?.addEventListener('change',calcAutoclave);
-document.getElementById('toolRate')?.addEventListener('input',calcAutoclave);
+document.getElementById('buyPriceItemPerWl')?.addEventListener('input',calcAutoclave);
+document.getElementById('buyPriceWlPerItem')?.addEventListener('input',calcAutoclave);
 document.getElementById('stitchesPrice200')?.addEventListener('input',calcAutoclave);
 document.getElementById('startopiaPackQty')?.addEventListener('input',calcSt);
 document.getElementById('startopiaPackPrice')?.addEventListener('input',calcSt);
@@ -678,10 +1315,12 @@ initData(startopiaItemData,startopiaItems);
 initData(fishingItemData,fishingItems);
 setupVendingModes();
 setupCrimeMode();
+setupBuyPriceMode();
 renderSurgeryGrid();
 renderStartopiaGrid();
 renderFishingGrid();
-populateAutoclave();
+populateAutoclaveSelect();
+renderAutoclaveTools();
 generateExpTable();
 generateRoleTable();
 
